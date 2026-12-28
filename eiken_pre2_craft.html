@@ -1,0 +1,3755 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="えいけんクラフト">
+<title>EIKEN CRAFT｜えいけんクラフト 〜準2級ワールド〜</title>
+<style>
+  :root {
+    --sky-1: #9be2ff;
+    --sky-2: #dff6ff;
+    --sky-3: #fff7fb;
+    --cream: #fffdf7;
+    --card: #ffffff;
+    --ink: #2c2638;
+    --ink-soft: #645d75;
+    --border: #3a3149;
+
+    --emerald: #2ed573;
+    --emerald-d: #1ea857;
+    --emerald-l: #e2fbf0;
+
+    --diamond: #38bdf8;
+    --diamond-d: #0284c7;
+    --diamond-l: #e0f5ff;
+
+    --sakura: #ff7eb6;
+    --sakura-d: #e05292;
+    --sakura-l: #fff0f6;
+
+    --gold: #fbbf24;
+    --gold-d: #d97706;
+    --gold-l: #fef9e7;
+
+    --amethyst: #a78bfa;
+    --amethyst-d: #7c3aed;
+    --amethyst-l: #f3efff;
+
+    --wood: #c08457;
+    --wood-d: #8b5a34;
+    --wood-l: #f9efe7;
+
+    --grass: #7ed957;
+    --grass-2: #6bc845;
+    --dirt: #b07a52;
+
+    --danger: #fb7185;
+    --danger-d: #e11d48;
+    --danger-l: #fff1f3;
+
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-voxel: 0 5px 0 rgba(58, 49, 73, 0.22);
+    --font-ui: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    --font-en: "Trebuchet MS", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    font-family: var(--font-ui);
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 48%, var(--sky-3) 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body.no-furigana rt {
+    display: none;
+  }
+
+  ruby {
+    ruby-align: center;
+  }
+
+  rt {
+    font-size: 0.56em;
+    color: #7c6f94;
+    font-weight: 700;
+    letter-spacing: 0;
+    user-select: none;
+  }
+
+  /* Subtle floating pixel clouds background */
+  .bg-clouds {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 6px;
+    box-shadow: 0 4px 0 rgba(125, 194, 224, 0.25);
+    animation: drift linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 6px;
+  }
+  .cloud.c1 { width: 110px; height: 28px; top: 84px; left: -140px; animation-duration: 58s; }
+  .cloud.c1::before { width: 52px; height: 24px; top: -18px; left: 18px; }
+  .cloud.c1::after { width: 34px; height: 18px; top: -12px; right: 16px; }
+  .cloud.c2 { width: 140px; height: 32px; top: 180px; left: -160px; animation-duration: 74s; animation-delay: -26s; }
+  .cloud.c2::before { width: 64px; height: 26px; top: -20px; left: 26px; }
+  .cloud.c3 { width: 96px; height: 24px; top: 310px; left: -120px; animation-duration: 66s; animation-delay: -40s; }
+  .cloud.c3::before { width: 42px; height: 18px; top: -14px; left: 20px; }
+
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 340px)); }
+  }
+
+  /* App Shell */
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+  }
+
+  /* Top Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    margin: 0 -14px 14px;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background: rgba(255, 253, 247, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--border);
+    box-shadow: 0 4px 0 rgba(58, 49, 73, 0.12);
+  }
+
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #86efac 0%, #22c55e 45%, #a16207 45%, #78350f 100%);
+    border: 3px solid var(--border);
+    box-shadow: 0 3px 0 var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand-text .sub {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--amethyst-d);
+  }
+
+  .hud-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--card);
+    border: 2.5px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    box-shadow: 0 3px 0 rgba(58, 49, 73, 0.14);
+    white-space: nowrap;
+  }
+  .stat-pill.gems { background: var(--emerald-l); color: #0f6b36; }
+  .stat-pill.streak { background: var(--gold-l); color: #9a4b04; }
+  .stat-pill.level { background: var(--diamond-l); color: #075985; }
+
+  .xp-mini-wrap {
+    width: 58px;
+    height: 10px;
+    background: rgba(58, 49, 73, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .xp-mini-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    appearance: none;
+    border: 2.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 6px 10px;
+    min-height: 40px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 3px 0 rgba(58, 49, 73, 0.22);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .ctrl-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(58, 49, 73, 0.22);
+  }
+  .ctrl-btn.on {
+    background: var(--sakura-l);
+    border-color: var(--sakura-d);
+    color: #9d174d;
+  }
+  .ctrl-btn.speed-slow {
+    background: var(--gold-l);
+    border-color: var(--gold-d);
+    color: #92400e;
+  }
+  .ctrl-btn.parent {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.74rem;
+  }
+
+  /* Primary Navigation (Bottom on portrait/mobile, crisp floating pill bar) */
+  .nav-bar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 253, 247, 0.96);
+    border: 3px solid var(--border);
+    border-radius: 22px;
+    padding: 7px 10px;
+    box-shadow: 0 6px 0 rgba(58, 49, 73, 0.24), 0 10px 24px rgba(58, 49, 73, 0.16);
+    width: min(740px, calc(100vw - 20px));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .nav-btn {
+    flex: 1;
+    appearance: none;
+    border: 2.5px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    border-radius: 15px;
+    min-height: 54px;
+    padding: 6px 6px;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.78rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    position: relative;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .nav-btn .ico {
+    font-size: 1.32rem;
+    line-height: 1;
+  }
+  .nav-btn.active {
+    background: var(--diamond-l);
+    border-color: var(--border);
+    color: var(--ink);
+    box-shadow: 0 3px 0 rgba(58, 49, 73, 0.22);
+    transform: translateY(-2px);
+  }
+  .nav-btn[data-tab="vocab"].active { background: var(--emerald-l); }
+  .nav-btn[data-tab="reading"].active { background: var(--amethyst-l); }
+  .nav-btn[data-tab="writing"].active { background: var(--sakura-l); }
+  .nav-badge {
+    position: absolute;
+    top: 3px;
+    right: 8px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--danger-d);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+  }
+
+  /* Buttons (Chunky Voxel Style) */
+  .btn {
+    appearance: none;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 18px;
+    min-height: 50px;
+    font-family: var(--font-ui);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--ink);
+    background: #fff;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 4px 0 var(--border);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.03); }
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-emerald { background: linear-gradient(180deg, #5ef399, var(--emerald)); color: #0b3b20; }
+  .btn-diamond { background: linear-gradient(180deg, #7dd3fc, var(--diamond)); color: #082f49; }
+  .btn-sakura { background: linear-gradient(180deg, #ffb3d4, var(--sakura)); color: #500724; }
+  .btn-gold { background: linear-gradient(180deg, #fde68a, var(--gold)); color: #451a03; }
+  .btn-amethyst { background: linear-gradient(180deg, #ddd6fe, var(--amethyst)); color: #2e1065; }
+  .btn-danger { background: linear-gradient(180deg, #fda4af, var(--danger)); color: #4c0519; }
+  .btn-sm {
+    min-height: 40px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    border-radius: 12px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--border);
+  }
+  .btn-lg {
+    min-height: 58px;
+    padding: 14px 22px;
+    font-size: 1.08rem;
+  }
+  .btn-block { width: 100%; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-voxel);
+  }
+  .card-cream { background: var(--cream); }
+  .card-emerald { background: var(--emerald-l); }
+  .card-sakura { background: var(--sakura-l); }
+  .card-diamond { background: var(--diamond-l); }
+  .card-amethyst { background: var(--amethyst-l); }
+  .card-gold { background: var(--gold-l); }
+
+  .section-title {
+    margin: 0 0 10px;
+    font-size: 1.18rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .muted { color: var(--ink-soft); font-size: 0.9rem; }
+
+  .view { display: none; animation: fadeIn 0.2s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Grid Helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* Stamps Row */
+  .stamp-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .stamp-slot {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2.5px dashed #c4b5fd;
+    background: #faf5ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .stamp-slot.done {
+    border: 2.5px solid var(--border);
+    background: linear-gradient(180deg, #fef08a, #fbbf24);
+    color: #78350f;
+    box-shadow: 0 2px 0 rgba(58, 49, 73, 0.2);
+  }
+  .stamp-slot .s-ico { font-size: 1.25rem; line-height: 1.1; }
+
+  /* Quick Action Quest Cards */
+  .quest-launch {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .q-card-btn {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 15px;
+    min-height: 70px;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-family: var(--font-ui);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 0 var(--border);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .q-card-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .q-card-btn .q-ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.82);
+    border: 2.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    flex-shrink: 0;
+  }
+  .q-card-btn .q-meta { flex: 1; min-width: 0; }
+  .q-card-btn .q-title { font-size: 1.02rem; font-weight: 900; margin-bottom: 2px; }
+  .q-card-btn .q-desc { font-size: 0.8rem; color: #3c344a; font-weight: 700; }
+  .q-card-btn.v { background: linear-gradient(135deg, #bbf7d0, #6ee7b7); }
+  .q-card-btn.r { background: linear-gradient(135deg, #e9d5ff, #c4b5fd); }
+  .q-card-btn.w { background: linear-gradient(135deg, #fbcfe8, #f9a8d4); }
+  .q-card-btn.rv { background: linear-gradient(135deg, #fecdd3, #fda4af); }
+
+  /* Voxel Island Builder */
+  .island-panel {
+    background: linear-gradient(180deg, #e0f7ff 0%, #f0fdf4 100%);
+  }
+  .island-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .island-stage {
+    background: linear-gradient(180deg, #8ee3ff 0%, #c6f3ff 30%, #7ad6f5 100%);
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 12px 12px 22px;
+    box-shadow: inset 0 -10px 0 rgba(14, 116, 144, 0.18);
+    position: relative;
+  }
+  .island-grid-wrap {
+    border: 3px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 0 #8b5a34, 0 13px 0 var(--border);
+    background: var(--grass);
+  }
+  .island-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0;
+    width: 100%;
+    aspect-ratio: 8 / 6;
+  }
+  .island-cell {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 2px;
+    background: var(--grass);
+    cursor: pointer;
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.08s ease, filter 0.12s ease;
+    user-select: none;
+  }
+  .island-cell.alt { background: var(--grass-2); }
+  .island-cell:hover { filter: brightness(1.07); }
+  .island-cell:active { transform: scale(0.94); }
+  .island-cell svg {
+    width: 92%;
+    height: 92%;
+    display: block;
+    filter: drop-shadow(0 2px 0 rgba(44, 38, 56, 0.2));
+  }
+  .island-cell.pop svg {
+    animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .palette-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 2px 6px;
+    margin-top: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pal-item {
+    flex: 0 0 auto;
+    width: 72px;
+    min-height: 76px;
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    padding: 5px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 3px 0 rgba(58, 49, 73, 0.2);
+    font-family: var(--font-ui);
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .pal-item svg { width: 38px; height: 38px; }
+  .pal-item.selected {
+    background: var(--gold-l);
+    border-color: var(--gold-d);
+    box-shadow: 0 0 0 3px #fde047, 0 3px 0 var(--gold-d);
+    transform: translateY(-2px);
+  }
+
+  /* Biome & Tab Pills */
+  .sub-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .sub-tab {
+    appearance: none;
+    border: 2.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 8px 14px;
+    min-height: 44px;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 3px 0 rgba(58, 49, 73, 0.2);
+  }
+  .sub-tab.active {
+    background: var(--gold);
+    box-shadow: 0 3px 0 var(--border);
+  }
+
+  .biome-card {
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    background: #fff;
+    box-shadow: 0 4px 0 rgba(58, 49, 73, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .biome-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .biome-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #ece8f3;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #22c55e);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Quiz UI */
+  .quiz-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .quiz-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quiz-word-box {
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    border: 3px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 18px;
+    text-align: center;
+    margin-bottom: 14px;
+    box-shadow: inset 0 -4px 0 #e2e8f0;
+  }
+  .quiz-word-en {
+    font-family: var(--font-en);
+    font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    margin: 4px 0 8px;
+    line-height: 1.25;
+  }
+  .quiz-sentence-en {
+    font-family: var(--font-en);
+    font-size: clamp(1.12rem, 2.5vw, 1.42rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.55;
+    margin: 8px 0;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 105px;
+    border-bottom: 4px solid var(--diamond-d);
+    background: var(--diamond-l);
+    color: var(--diamond-d);
+    padding: 0 10px;
+    border-radius: 8px 8px 2px 2px;
+    font-weight: 900;
+  }
+  .kana-hint {
+    display: inline-block;
+    background: var(--amethyst-l);
+    border: 2px solid #c4b5fd;
+    color: #5b21b6;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .choice-btn {
+    appearance: none;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    min-height: 68px;
+    padding: 12px 14px;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 4px 0 rgba(58, 49, 73, 0.25);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.45;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .choice-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(58, 49, 73, 0.25);
+  }
+  .choice-btn .c-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .choice-btn.correct {
+    background: #bbf7d0;
+    border-color: #15803d;
+    color: #052e16;
+  }
+  .choice-btn.wrong {
+    background: #ffe4e6;
+    border-color: #be123c;
+    color: #4c0519;
+  }
+  .choice-btn.dimmed { opacity: 0.55; }
+
+  .hint-box {
+    background: var(--gold-l);
+    border: 2.5px solid var(--gold-d);
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .feedback-banner {
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 16px;
+    margin-top: 12px;
+    box-shadow: 0 4px 0 rgba(58, 49, 73, 0.2);
+  }
+  .feedback-banner.ok { background: var(--emerald-l); border-color: #15803d; }
+  .feedback-banner.ng { background: var(--sakura-l); border-color: var(--sakura-d); }
+  .feedback-title { font-size: 1.15rem; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+
+  /* Dictionary list */
+  .dict-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dict-item {
+    background: #fff;
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dict-item.revenge { border-color: var(--danger-d); background: #fff5f6; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+  }
+  .tag.idiom { background: var(--gold-l); }
+  .tag.mastered { background: var(--emerald-l); color: #166534; }
+  .tag.revenge { background: #ffe4e6; color: #9f1239; }
+
+  /* Reading Adventure */
+  .reading-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .passage-box {
+    font-family: var(--font-en);
+    font-size: 1.08rem;
+    line-height: 1.85;
+    background: #fffdf9;
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+  }
+  .passage-para {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #e5e7eb;
+  }
+  .passage-para:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .sent-span {
+    border-radius: 8px;
+    padding: 2px 3px;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  .sent-span:hover { background: #f1f5f9; }
+  .sent-span.reading-now {
+    background: #fef08a;
+    box-shadow: 0 0 0 2px #eab308;
+  }
+  .sent-span.evidence {
+    background: #bbf7d0;
+    box-shadow: 0 0 0 2px #16a34a;
+  }
+  .gloss-word {
+    border-bottom: 3px dotted #7c3aed;
+    color: #4c1d95;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 1px;
+    border-radius: 4px;
+  }
+  .gloss-word:hover, .gloss-word:active {
+    background: #ede9fe;
+  }
+  .gloss-popover {
+    margin-top: 10px;
+    background: var(--amethyst-l);
+    border: 3px solid var(--amethyst-d);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .para-hint-box {
+    margin-top: 8px;
+    background: var(--diamond-l);
+    border: 2px solid var(--diamond-d);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .r-q-card {
+    background: #fff;
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .r-choice {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    margin-top: 8px;
+    padding: 10px 12px;
+    min-height: 48px;
+    border: 2.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    font-family: var(--font-en);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 3px 0 rgba(58, 49, 73, 0.18);
+  }
+  .r-choice.correct { background: #bbf7d0; border-color: #15803d; }
+  .r-choice.wrong { background: #ffe4e6; border-color: #be123c; }
+
+  /* Writing Craft */
+  .slot-card {
+    background: #fff;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .slot-title {
+    font-weight: 900;
+    font-size: 0.96rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .slot-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--sakura);
+    color: #500724;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+  }
+  .block-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .w-block {
+    appearance: none;
+    text-align: left;
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    background: #fafaf9;
+    padding: 10px 12px;
+    min-height: 58px;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 3px 0 rgba(58, 49, 73, 0.2);
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .w-block .en {
+    display: block;
+    font-family: var(--font-en);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .w-block .ja {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .w-block.selected {
+    background: linear-gradient(180deg, #e0f2fe, #bae6fd);
+    border-color: var(--diamond-d);
+    box-shadow: 0 0 0 2px #38bdf8, 0 3px 0 var(--diamond-d);
+  }
+
+  .writing-textarea {
+    width: 100%;
+    min-height: 165px;
+    padding: 14px;
+    font-family: var(--font-en);
+    font-size: 1.08rem;
+    line-height: 1.65;
+    font-weight: 700;
+    color: var(--ink);
+    background: #fffdf9;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    resize: vertical;
+  }
+  .meter-wrap {
+    background: #ece8f3;
+    border: 2.5px solid var(--border);
+    border-radius: 999px;
+    height: 18px;
+    overflow: hidden;
+    position: relative;
+    margin: 8px 0;
+  }
+  .meter-fill {
+    height: 100%;
+    transition: width 0.25s ease, background 0.25s ease;
+    background: #f59e0b;
+  }
+  .meter-fill.ok { background: linear-gradient(90deg, #34d399, #10b981); }
+  .meter-fill.over { background: #fb7185; }
+
+  .check-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .check-item {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .check-item.pass { background: var(--emerald-l); border-color: #15803d; color: #14532d; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(31, 24, 44, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--cream);
+    border: 4px solid var(--border);
+    border-radius: 24px;
+    width: min(760px, 100%);
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 10px 0 rgba(58, 49, 73, 0.35);
+    animation: popIn 0.22s ease;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px dashed #cbd5e1;
+  }
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .shop-item {
+    background: #fff;
+    border: 2.5px solid var(--border);
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .shop-item svg { width: 58px; height: 58px; }
+  .shop-item.owned { background: var(--emerald-l); border-color: #15803d; }
+
+  /* Forms in Parent Mode */
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .form-row label { font-size: 0.84rem; font-weight: 800; }
+  .form-input {
+    border: 2.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.96rem;
+    font-family: var(--font-ui);
+    background: #fff;
+    width: 100%;
+  }
+
+  /* Toast & Confetti */
+  .toast {
+    position: fixed;
+    top: calc(74px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.22);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 110;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    animation: fall 1.3s ease-in forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+  }
+
+  /* Responsive iPad Portrait & Smaller */
+  @media (max-width: 900px) {
+    .home-layout,
+    .reading-layout {
+      grid-template-columns: 1fr;
+    }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .choices-grid, .dict-list, .check-list {
+      grid-template-columns: 1fr;
+    }
+    .brand-text h1 { font-size: 0.95rem; }
+    .header-inner { gap: 8px; }
+    .nav-btn { font-size: 0.68rem; min-height: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-clouds" aria-hidden="true">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+</div>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchTab('home')" role="button" tabindex="0" aria-label="ホームにもどる">
+        <div class="brand-logo" aria-hidden="true">💎</div>
+        <div class="brand-text">
+          <h1>EIKEN CRAFT</h1>
+          <div class="sub">えいけんクラフト 〜<ruby>準<rt>じゅん</rt></ruby>2<ruby>級<rt>きゅう</rt></ruby>ワールド〜</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill level" title="レベルとけいけんち">
+          <span>Lv.<strong id="hudLevel">1</strong></span>
+          <div class="xp-mini-wrap"><div class="xp-mini-fill" id="hudXpBar"></div></div>
+        </div>
+        <div class="stat-pill gems" title="エメラルド">💎 <span id="hudGems">0</span></div>
+        <div class="stat-pill streak" title="れんぞく日数">🔥 <span id="hudStreak">0</span><ruby>日<rt>にち</rt></ruby></div>
+      </div>
+
+      <div class="header-controls">
+        <button class="ctrl-btn on" id="btnFurigana" onclick="toggleFurigana()" aria-pressed="true">あ ふりがな: ON</button>
+        <button class="ctrl-btn" id="btnSpeed" onclick="toggleSpeed()" aria-pressed="false">🐢 はやさ: ふつう</button>
+        <button class="ctrl-btn on" id="btnSfx" onclick="toggleSfx()" aria-pressed="true">🔊 こうかおん</button>
+        <button class="ctrl-btn parent" onclick="openParentGate()">🔒 おうちの<ruby>人<rt>ひと</rt></ruby></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Views -->
+  <main id="mainContent">
+    <!-- HOME & MY WORLD -->
+    <section id="view-home" class="view active"></section>
+    <!-- VOCAB & IDIOMS -->
+    <section id="view-vocab" class="view"></section>
+    <!-- READING ADVENTURE -->
+    <section id="view-reading" class="view"></section>
+    <!-- WRITING CRAFT -->
+    <section id="view-writing" class="view"></section>
+  </main>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="nav-bar" aria-label="メインメニュー">
+  <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+    <span class="ico">🏝️</span>
+    <span>ホーム</span>
+  </button>
+  <button class="nav-btn" data-tab="vocab" onclick="switchTab('vocab')">
+    <span class="ico">📦</span>
+    <span><ruby>単語<rt>たんご</rt></ruby>・<ruby>熟語<rt>じゅくご</rt></ruby></span>
+    <span class="nav-badge" id="revengeNavBadge" style="display:none;">0</span>
+  </button>
+  <button class="nav-btn" data-tab="reading" onclick="switchTab('reading')">
+    <span class="ico">📖</span>
+    <span><ruby>長文<rt>ちょうぶん</rt></ruby></span>
+  </button>
+  <button class="nav-btn" data-tab="writing" onclick="switchTab('writing')">
+    <span class="ico">✏️</span>
+    <span>ライティング</span>
+  </button>
+</nav>
+
+<!-- Shop Modal -->
+<div class="modal-backdrop" id="shopModal" role="dialog" aria-modal="true" aria-label="クラフトショップ">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 style="margin:0; font-size:1.25rem;">🛍️ クラフトショップ <span class="stat-pill gems" style="margin-left:8px;">💎 <span id="shopGems">0</span></span></h2>
+      <button class="btn btn-sm" onclick="closeModal('shopModal')">とじる</button>
+    </div>
+    <p class="muted" style="margin-top:0;">クイズや<ruby>長文<rt>ちょうぶん</rt></ruby>、ライティングで<ruby>集<rt>あつ</rt></ruby>めた💎で、しまのアイテムをゲットしよう！</p>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<!-- Parent Gate / Modal -->
+<div class="modal-backdrop" id="parentModal" role="dialog" aria-modal="true" aria-label="おうちの人メニュー">
+  <div class="modal-card" id="parentModalBody"></div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================================
+   EIKEN CRAFT (えいけんクラフト 〜準2級ワールド〜)
+   Self-contained offline HTML5 learning app for iPad
+   ============================================================================ */
+
+const STORAGE_KEY = 'eiken_craft_pre2_v1';
+
+// ---------- 1. SAFE HTML & FURIGANA HELPERS ----------
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Converts "{漢字|かんじ}" -> <ruby>漢字<rt>かんじ</rt></ruby>
+// Keeps markup safe by escaping everything first.
+function rubyHtml(text) {
+  const safe = escHtml(text);
+  return safe.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+}
+
+function stripRuby(text) {
+  return String(text ?? '').replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$1');
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getDaysAgoStr(daysAgo) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// ---------- 2. VOXEL SHOP ITEMS & INLINE SVG RENDERERS ----------
+const VOXEL_ITEMS = [
+  { id: 'cabin', name: 'おうち', price: 0, starter: true, desc: 'あたたかい木のおうち' },
+  { id: 'sakura_tree', name: 'さくらの木', price: 0, starter: true, desc: 'ピンクのきれいな木' },
+  { id: 'tulip', name: 'チューリップ', price: 0, starter: true, desc: 'かわいいお花ばたけ' },
+  { id: 'path', name: 'こみちブロック', price: 0, starter: true, desc: 'しまのみちをつくろう' },
+  { id: 'pond', name: 'キラキラいけ', price: 15, desc: 'みずいろのいけ' },
+  { id: 'oak_tree', name: 'みどりの木', price: 15, desc: 'おおきなオークの木' },
+  { id: 'campfire', name: 'たきび', price: 20, desc: 'あったかいキャンプの火' },
+  { id: 'lantern', name: 'ほしランタン', price: 20, desc: 'ひかるランタン' },
+  { id: 'bench', name: 'ベンチ', price: 20, desc: 'ひとやすみできるよ' },
+  { id: 'cake', name: 'ケーキテーブル', price: 25, desc: 'いちごのケーキつき！' },
+  { id: 'bunny', name: 'うさぎさん', price: 30, desc: 'ぴょんぴょんかわいい' },
+  { id: 'cat', name: 'みけねこ', price: 35, desc: 'しまにあそびにきたよ' },
+  { id: 'fox', name: 'きつねさん', price: 40, desc: 'もりのともだち' },
+  { id: 'axolotl', name: 'ウーパールーパー', price: 45, desc: 'ピンクのにんきもの！' },
+  { id: 'fountain', name: 'ふんすい', price: 45, desc: 'ひろばのまんなかに' },
+  { id: 'diamond_block', name: 'ダイヤブロック', price: 50, desc: 'ぴかぴかのたからもの' },
+  { id: 'rainbow', name: 'にじのアーチ', price: 65, desc: 'ゆめのカラフルアーチ' },
+  { id: 'trophy', name: 'おうごんトロフィー', price: 80, desc: 'マスターのあかし！' }
+];
+
+const ITEM_SVGS = {
+  cabin: `<svg viewBox="0 0 64 64"><rect x="10" y="28" width="44" height="30" rx="2" fill="#e9c496" stroke="#3a3149" stroke-width="3"/><rect x="10" y="44" width="44" height="14" fill="#c08457" stroke="#3a3149" stroke-width="3"/><polygon points="5,30 32,8 59,30" fill="#fb7185" stroke="#3a3149" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="40" width="12" height="18" rx="2" fill="#8b5a34" stroke="#3a3149" stroke-width="2.5"/><rect x="15" y="33" width="9" height="9" fill="#7dd3fc" stroke="#3a3149" stroke-width="2"/><rect x="40" y="33" width="9" height="9" fill="#7dd3fc" stroke="#3a3149" stroke-width="2"/><rect x="42" y="10" width="8" height="12" fill="#b91c1c" stroke="#3a3149" stroke-width="2.5"/></svg>`,
+  sakura_tree: `<svg viewBox="0 0 64 64"><rect x="26" y="34" width="12" height="24" rx="2" fill="#8b5a34" stroke="#3a3149" stroke-width="3"/><rect x="12" y="14" width="40" height="24" rx="6" fill="#ff9ac6" stroke="#3a3149" stroke-width="3"/><rect x="18" y="8" width="28" height="16" rx="5" fill="#ffc4dd" stroke="#3a3149" stroke-width="3"/><rect x="19" y="20" width="6" height="6" fill="#ff66a6"/><rect x="40" y="24" width="6" height="6" fill="#ff66a6"/><rect x="28" y="12" width="7" height="5" fill="#fff0f6"/></svg>`,
+  tulip: `<svg viewBox="0 0 64 64"><rect x="20" y="34" width="4" height="22" fill="#16a34a" stroke="#3a3149" stroke-width="2"/><rect x="40" y="32" width="4" height="24" fill="#16a34a" stroke="#3a3149" stroke-width="2"/><rect x="12" y="22" width="20" height="16" rx="5" fill="#ff7eb6" stroke="#3a3149" stroke-width="2.5"/><rect x="16" y="18" width="12" height="7" fill="#ffc4dd"/><rect x="33" y="20" width="20" height="16" rx="5" fill="#fde047" stroke="#3a3149" stroke-width="2.5"/><rect x="37" y="16" width="12" height="7" fill="#fef9c3"/><rect x="10" y="48" width="44" height="10" rx="3" fill="#4ade80" stroke="#3a3149" stroke-width="2.5"/></svg>`,
+  path: `<svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="42" rx="6" fill="#f3e5d0" stroke="#3a3149" stroke-width="3"/><rect x="12" y="18" width="18" height="12" rx="2" fill="#dfc4a0" stroke="#a68a64" stroke-width="2"/><rect x="34" y="18" width="18" height="12" rx="2" fill="#e8d3b6" stroke="#a68a64" stroke-width="2"/><rect x="12" y="34" width="24" height="14" rx="2" fill="#e8d3b6" stroke="#a68a64" stroke-width="2"/><rect x="40" y="34" width="12" height="14" rx="2" fill="#d4b48c" stroke="#a68a64" stroke-width="2"/></svg>`,
+  pond: `<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="12" fill="#38bdf8" stroke="#3a3149" stroke-width="3"/><rect x="12" y="20" width="40" height="26" rx="9" fill="#7dd3fc"/><rect x="18" y="24" width="16" height="5" rx="2" fill="#e0f2fe"/><rect x="38" y="36" width="10" height="4" rx="2" fill="#e0f2fe"/><circle cx="44" cy="24" r="5" fill="#4ade80" stroke="#3a3149" stroke-width="2"/></svg>`,
+  oak_tree: `<svg viewBox="0 0 64 64"><rect x="26" y="36" width="12" height="22" rx="2" fill="#8b5a34" stroke="#3a3149" stroke-width="3"/><rect x="12" y="16" width="40" height="24" rx="6" fill="#22c55e" stroke="#3a3149" stroke-width="3"/><rect x="18" y="8" width="28" height="16" rx="5" fill="#4ade80" stroke="#3a3149" stroke-width="3"/><rect x="20" y="22" width="8" height="6" fill="#16a34a"/><rect x="38" y="18" width="6" height="6" fill="#86efac"/></svg>`,
+  campfire: `<svg viewBox="0 0 64 64"><rect x="12" y="42" width="40" height="10" rx="3" fill="#8b5a34" stroke="#3a3149" stroke-width="2.5" transform="rotate(-8 32 47)"/><rect x="12" y="42" width="40" height="10" rx="3" fill="#a16207" stroke="#3a3149" stroke-width="2.5" transform="rotate(8 32 47)"/><polygon points="32,12 46,42 18,42" fill="#fb923c" stroke="#3a3149" stroke-width="3" stroke-linejoin="round"/><polygon points="32,22 40,42 24,42" fill="#fde047"/></svg>`,
+  lantern: `<svg viewBox="0 0 64 64"><rect x="24" y="10" width="16" height="8" rx="2" fill="#64748b" stroke="#3a3149" stroke-width="2.5"/><rect x="16" y="18" width="32" height="34" rx="4" fill="#fef08a" stroke="#3a3149" stroke-width="3"/><rect x="22" y="24" width="20" height="22" rx="2" fill="#fde047"/><rect x="16" y="46" width="32" height="8" rx="2" fill="#475569" stroke="#3a3149" stroke-width="2.5"/><path d="M26 10 Q32 2 38 10" fill="none" stroke="#3a3149" stroke-width="3"/></svg>`,
+  bench: `<svg viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="14" rx="3" fill="#d97706" stroke="#3a3149" stroke-width="3"/><rect x="8" y="36" width="48" height="10" rx="3" fill="#f59e0b" stroke="#3a3149" stroke-width="3"/><rect x="14" y="46" width="8" height="12" fill="#475569" stroke="#3a3149" stroke-width="2.5"/><rect x="42" y="46" width="8" height="12" fill="#475569" stroke="#3a3149" stroke-width="2.5"/></svg>`,
+  cake: `<svg viewBox="0 0 64 64"><rect x="10" y="34" width="44" height="20" rx="4" fill="#fef3c7" stroke="#3a3149" stroke-width="3"/><path d="M10 34 Q18 42 24 34 Q32 42 40 34 Q48 42 54 34 L54 24 Q54 20 50 20 L14 20 Q10 20 10 24 Z" fill="#fff" stroke="#3a3149" stroke-width="3"/><rect x="20" y="13" width="9" height="9" rx="2" fill="#fb7185" stroke="#3a3149" stroke-width="2"/><rect x="35" y="13" width="9" height="9" rx="2" fill="#fb7185" stroke="#3a3149" stroke-width="2"/><rect x="28" y="42" width="8" height="4" fill="#f472b6"/></svg>`,
+  bunny: `<svg viewBox="0 0 64 64"><rect x="18" y="8" width="10" height="20" rx="4" fill="#fff" stroke="#3a3149" stroke-width="3"/><rect x="36" y="8" width="10" height="20" rx="4" fill="#fff" stroke="#3a3149" stroke-width="3"/><rect x="21" y="12" width="4" height="12" rx="2" fill="#fbcfe8"/><rect x="39" y="12" width="4" height="12" rx="2" fill="#fbcfe8"/><rect x="14" y="24" width="36" height="28" rx="8" fill="#fff" stroke="#3a3149" stroke-width="3"/><rect x="21" y="34" width="6" height="6" rx="2" fill="#3a3149"/><rect x="37" y="34" width="6" height="6" rx="2" fill="#3a3149"/><rect x="29" y="41" width="6" height="4" rx="2" fill="#fb7185"/><circle cx="19" cy="43" r="3" fill="#fbcfe8"/><circle cx="45" cy="43" r="3" fill="#fbcfe8"/></svg>`,
+  cat: `<svg viewBox="0 0 64 64"><polygon points="14,24 18,10 28,22" fill="#fff" stroke="#3a3149" stroke-width="3" stroke-linejoin="round"/><polygon points="50,24 46,10 36,22" fill="#f59e0b" stroke="#3a3149" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="22" width="40" height="30" rx="8" fill="#fff" stroke="#3a3149" stroke-width="3"/><path d="M12 28 Q26 20 30 34 L12 34 Z" fill="#3a3149" opacity="0.75"/><path d="M40 22 H52 V34 Q42 36 40 22 Z" fill="#f59e0b"/><rect x="20" y="34" width="6" height="6" rx="2" fill="#3a3149"/><rect x="38" y="34" width="6" height="6" rx="2" fill="#3a3149"/><rect x="29" y="41" width="6" height="4" rx="1.5" fill="#fb7185"/></svg>`,
+  fox: `<svg viewBox="0 0 64 64"><polygon points="12,24 16,8 28,22" fill="#fb923c" stroke="#3a3149" stroke-width="3" stroke-linejoin="round"/><polygon points="52,24 48,8 36,22" fill="#fb923c" stroke="#3a3149" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="22" width="40" height="30" rx="7" fill="#fb923c" stroke="#3a3149" stroke-width="3"/><path d="M12 36 H52 V46 Q52 52 46 52 H18 Q12 52 12 46 Z" fill="#fff7ed" stroke="#3a3149" stroke-width="2.5"/><rect x="20" y="31" width="6" height="6" rx="1.5" fill="#3a3149"/><rect x="38" y="31" width="6" height="6" rx="1.5" fill="#3a3149"/><rect x="28" y="40" width="8" height="6" rx="2" fill="#3a3149"/></svg>`,
+  axolotl: `<svg viewBox="0 0 64 64"><rect x="4" y="24" width="12" height="6" rx="3" fill="#ff4d94" stroke="#3a3149" stroke-width="2.5"/><rect x="6" y="34" width="10" height="6" rx="3" fill="#ff4d94" stroke="#3a3149" stroke-width="2.5"/><rect x="48" y="24" width="12" height="6" rx="3" fill="#ff4d94" stroke="#3a3149" stroke-width="2.5"/><rect x="48" y="34" width="10" height="6" rx="3" fill="#ff4d94" stroke="#3a3149" stroke-width="2.5"/><rect x="14" y="18" width="36" height="30" rx="9" fill="#ffb3d4" stroke="#3a3149" stroke-width="3"/><rect x="20" y="30" width="6" height="6" rx="2" fill="#3a3149"/><rect x="38" y="30" width="6" height="6" rx="2" fill="#3a3149"/><path d="M27 40 Q32 45 37 40" fill="none" stroke="#3a3149" stroke-width="3" stroke-linecap="round"/><rect x="20" y="22" width="24" height="5" rx="2" fill="#ffd6e8"/></svg>`,
+  fountain: `<svg viewBox="0 0 64 64"><rect x="10" y="40" width="44" height="14" rx="5" fill="#cbd5e1" stroke="#3a3149" stroke-width="3"/><rect x="14" y="34" width="36" height="10" rx="3" fill="#38bdf8" stroke="#3a3149" stroke-width="2.5"/><rect x="26" y="22" width="12" height="16" fill="#94a3b8" stroke="#3a3149" stroke-width="2.5"/><path d="M32 22 Q20 6 16 32" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/><path d="M32 22 Q44 6 48 32" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="18" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/></svg>`,
+  diamond_block: `<svg viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="6" fill="#38bdf8" stroke="#3a3149" stroke-width="3.5"/><rect x="16" y="16" width="32" height="32" rx="4" fill="#7dd3fc"/><polygon points="32,18 46,32 32,46 18,32" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><rect x="18" y="18" width="8" height="8" rx="2" fill="#fff"/></svg>`,
+  rainbow: `<svg viewBox="0 0 64 64"><path d="M8 50 A24 24 0 0 1 56 50" fill="none" stroke="#fb7185" stroke-width="6"/><path d="M14 50 A18 18 0 0 1 50 50" fill="none" stroke="#fde047" stroke-width="6"/><path d="M20 50 A12 12 0 0 1 44 50" fill="none" stroke="#4ade80" stroke-width="6"/><path d="M26 50 A6 6 0 0 1 38 50" fill="none" stroke="#38bdf8" stroke-width="6"/><rect x="2" y="46" width="16" height="10" rx="5" fill="#fff" stroke="#3a3149" stroke-width="2.5"/><rect x="46" y="46" width="16" height="10" rx="5" fill="#fff" stroke="#3a3149" stroke-width="2.5"/></svg>`,
+  trophy: `<svg viewBox="0 0 64 64"><path d="M16 14 H48 V28 C48 39 39 42 32 42 C25 42 16 39 16 28 Z" fill="#fbbf24" stroke="#3a3149" stroke-width="3"/><path d="M16 18 H8 V26 C8 32 13 33 16 32" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><path d="M48 18 H56 V26 C56 32 51 33 48 32" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><rect x="27" y="41" width="10" height="9" fill="#d97706" stroke="#3a3149" stroke-width="2.5"/><rect x="18" y="49" width="28" height="9" rx="2" fill="#92400e" stroke="#3a3149" stroke-width="3"/><polygon points="32,20 35,26 41,27 36,31 37,37 32,34 27,37 28,31 23,27 29,26" fill="#fef08a"/></svg>`
+};
+
+function getItemById(id) {
+  return VOXEL_ITEMS.find(x => x.id === id) || null;
+}
+
+// ---------- 3. VOCAB & IDIOM BIOMES + 60 HIGH-FREQUENCY PRE-2 ITEMS ----------
+const BIOMES = [
+  { id: 'grass', name: 'はじまりの{草原|そうげん}', desc: '{日常|にちじょう}・{学校|がっこう}・きもち', icon: '🌿', color: '#bbf7d0' },
+  { id: 'sakura', name: 'さくらの{街|まち}', desc: 'くらし・お{買|か}い{物|もの}・{交通|こうつう}', icon: '🌸', color: '#fbcfe8' },
+  { id: 'forest', name: 'エメラルドの{森|もり}', desc: '{自然|しぜん}・{環境|かんきょう}・{生|い}き{物|もの}', icon: '🌲', color: '#a7f3d0' },
+  { id: 'mine', name: 'クリスタル{鉱山|こうざん}', desc: 'かがく・{健康|けんこう}・{社会|しゃかい}', icon: '🔮', color: '#ddd6fe' },
+  { id: 'sky', name: 'ダイヤの{空島|そらじま}', desc: 'よく{出|で}る{大切|たいせつ}な{熟語|じゅくご}', icon: '✨', color: '#bae6fd' }
+];
+
+const VOCAB_DATA = [
+  // Biome 1: grass (12)
+  { id: 'v01', biome: 'grass', type: 'word', en: 'encourage', kanaHint: 'エンカレッジ', shortJa: 'はげます・おうえんする', ja: 'だれかを{勇気|ゆうき}づけたり、おうえんすること', exampleEn: 'My teacher always encourages me to try new things.', exampleJa: '{先生|せんせい}はいつも、{新|あたら}しいことにチャレンジするようにわたしをはげましてくれます。', kidTip: 'en（〜にする）＋ courage（{勇気|ゆうき}）＝{勇気|ゆうき}をあげる！' },
+  { id: 'v02', biome: 'grass', type: 'word', en: 'improve', kanaHint: 'インプルーヴ', shortJa: '{上達|じょうたつ}する・よくなる', ja: 'まえよりもっとじょうずになったり、よくすること', exampleEn: 'I practice piano every day to improve my skills.', exampleJa: 'うでを{上|あ}げるために、{毎日|まいにち}ピアノを{練習|れんしゅう}しています。', kidTip: 'ゲームやスポーツのスキルが「レベルアップする」イメージ！' },
+  { id: 'v03', biome: 'grass', type: 'word', en: 'prepare', kanaHint: 'プリペア', shortJa: '{準備|じゅんび}する・よういする', ja: 'まえもってしたくやよういをすること', exampleEn: 'We need to prepare for the school festival.', exampleJa: '{学校|がっこう}のお{祭|まつ}りの{準備|じゅんび}をする{必要|ひつよう}があります。', kidTip: 'pre（まえもって）＋ pare（ととのえる）＝まえもってようい！' },
+  { id: 'v04', biome: 'grass', type: 'word', en: 'notice', kanaHint: 'ノーティス', shortJa: '{気|き}づく・おしらせ', ja: 'なにかをみつけて「あ！」と{気|き}づくこと', exampleEn: 'Did you notice her new haircut?', exampleJa: 'かのじょの{新|あたら}しいかみがたに{気|き}づいた？', kidTip: '「ノートにメモして{気|き}づく」と{覚|おぼ}えやすいよ。' },
+  { id: 'v05', biome: 'grass', type: 'word', en: 'explain', kanaHint: 'エクスプレイン', shortJa: '{説明|せつめい}する', ja: 'わかりやすくおはなししてつたえること', exampleEn: 'Could you explain the rules of this game?', exampleJa: 'このゲームのルールを{説明|せつめい}してくれますか？', kidTip: 'plain（平らでわかりやすい）にする＝{説明|せつめい}する！' },
+  { id: 'v06', biome: 'grass', type: 'word', en: 'share', kanaHint: 'シェア', shortJa: 'わけあう・いっしょに{使|つか}う', ja: 'ものやきもちをみんなでわけあうこと', exampleEn: 'Let’s share these cookies with our friends.', exampleJa: 'このクッキーをおともだちとわけあおう。', kidTip: 'おかしやアイテムを「シェアする」って{日本語|にほんご}でもいうね！' },
+  { id: 'v07', biome: 'grass', type: 'word', en: 'proud', kanaHint: 'プラウド', shortJa: '{誇|ほこ}りに{思|おも}う・じまんの', ja: 'じぶんやともだちのがんばりをうれしく{誇|ほこ}ること', exampleEn: 'I am proud of my team for winning the match.', exampleJa: '{試合|しあい}にかてて、じぶんのチームを{誇|ほこ}りに{思|おも}っています。', kidTip: 'be proud of 〜 で「〜をほこりに思う」セットでよく{出|で}る！' },
+  { id: 'v08', biome: 'grass', type: 'word', en: 'nervous', kanaHint: 'ナーヴァス', shortJa: 'ドキドキする・{緊張|きんちょう}した', ja: 'テストやはっぴょうの前でドキドキ・不安なきもち', exampleEn: 'Sora felt nervous before her speech.', exampleJa: 'ソラはスピーチの前、とてもドキドキしました。', kidTip: '「なーばすになる」というように、しんぱいでドキドキすること！' },
+  { id: 'v09', biome: 'grass', type: 'word', en: 'advice', kanaHint: 'アドバイス', shortJa: '助言・アドバイス', ja: 'こまっている人につたえる「こうするといいよ！」のヒント', exampleEn: 'My sister gave me good advice about English.', exampleJa: 'おねえさんが{英語|えいご}のいいアドバイスをくれました。', kidTip: '数えられない{名詞|めいし}なので a をつけずに some advice / good advice にするよ。' },
+  { id: 'v10', biome: 'grass', type: 'word', en: 'decide', kanaHint: 'ディサイド', shortJa: '{決|き}める・{決心|けっしん}する', ja: 'いろいろかんがえて「これにする！」と{決|き}めること', exampleEn: 'I decided to join the art club.', exampleJa: 'わたしは{美術|びじゅつ}クラブに{入|はい}ることに{決|き}めました。', kidTip: 'decide to 〜 で「〜すると決める」は{準|じゅん}2{級|きゅう}の超定番！' },
+  { id: 'v11', biome: 'grass', type: 'word', en: 'experience', kanaHint: 'エクスペリエンス', shortJa: '{経験|けいけん}・たいけん', ja: 'じぶんがじっさいにやってみたこと', exampleEn: 'Camping in the mountains was a great experience.', exampleJa: '{山|やま}でのキャンプは、とてもすばらしい{経験|けいけん}でした。', kidTip: 'ゲームの「XP（けいけんち）」の E が experience だよ！' },
+  { id: 'v12', biome: 'grass', type: 'word', en: 'honest', kanaHint: 'オネスト', shortJa: '{正直|しょうじき}な・うそをつかない', ja: 'うそをつかず、まっすぐほんとうのことをいうこと', exampleEn: 'Thank you for being honest with me.', exampleJa: 'わたしに{正直|しょうじき}に{話|はな}してくれてありがとう。', kidTip: 'さいしょの h は{発音|はつおん}しないよ！「オネスト」って{読|よ}もう。' },
+
+  // Biome 2: sakura (12)
+  { id: 'v13', biome: 'sakura', type: 'word', en: 'convenient', kanaHint: 'コンビニエント', shortJa: 'べんりな', ja: 'つかいやすくて、とってもたすかること', exampleEn: 'This train station is very convenient.', exampleJa: 'この{駅|えき}はとてもべんりです。', kidTip: '「コンビニエンスストア」のコンビニと同じ！いつでもべんりなおみせ。' },
+  { id: 'v14', biome: 'sakura', type: 'word', en: 'crowded', kanaHint: 'クラウディッド', shortJa: '{混|こ}んでいる・人がいっぱい', ja: 'ひとやくるまがたくさんいてぎゅうぎゅうなこと', exampleEn: 'The bus was crowded this morning.', exampleJa: '{今朝|けさ}のバスは{混|こ}んでいました。', kidTip: 'crowd（人ごみ）に ed がついたかたち。「くも（cloud）」とつづりに{注意|ちゅうい}！' },
+  { id: 'v15', biome: 'sakura', type: 'word', en: 'customer', kanaHint: 'カスタマー', shortJa: 'お{客|きゃく}さん', ja: 'おみせでものをかったり、つかったりする人', exampleEn: 'The shop assistant smiled at every customer.', exampleJa: '{店員|てんいん}さんはお{客|きゃく}さんみんなに{笑顔|えがお}をむけました。', kidTip: '「カスタマーセンター」はお{客|きゃく}さんが{質問|しつもん}するところだね。' },
+  { id: 'v16', biome: 'sakura', type: 'word', en: 'recommend', kanaHint: 'レコメンド', shortJa: 'おすすめする', ja: '「これすごくいいよ！」とだれかにしょうかいすること', exampleEn: 'I recommend this bakery near the park.', exampleJa: '{公園|こうえん}の{近|ちか}くにあるこのパン{屋|や}さんをおすすめします。', kidTip: '動画アプリの「おすすめ（レコメンド）」ってこの{単語|たんご}だよ！' },
+  { id: 'v17', biome: 'sakura', type: 'word', en: 'discount', kanaHint: 'ディスカウント', shortJa: 'わりびき・ねびき', ja: 'いつもよりねだんがやすくなること', exampleEn: 'Students can get a discount at the museum.', exampleJa: '{学生|がくせい}は{博物館|はくぶつかん}でわりびきを{受|う}けられます。', kidTip: 'dis（へらす）＋ count（かず・ねだん）＝ねだんがやすくなる！' },
+  { id: 'v18', biome: 'sakura', type: 'word', en: 'afford', kanaHint: 'アフォード', shortJa: '（おかねが）{買|か}える{余裕|よゆう}がある', ja: 'じぶんのおかねで{買|か}えること', exampleEn: 'I can’t afford that expensive backpack right now.', exampleJa: '{今|いま}はあの{高|たか}いリュックを{買|か}うおかねの{余裕|よゆう}がありません。', kidTip: 'can afford 〜 / can’t afford 〜 のセットでよく{使|つか}うよ。' },
+  { id: 'v19', biome: 'sakura', type: 'word', en: 'delivery', kanaHint: 'デリバリー', shortJa: 'はいそう・おとどけ', ja: 'たべものやにもつをおうちまでとどけること', exampleEn: 'The pizza delivery will arrive in 20 minutes.', exampleJa: 'ピザのおとどけは20{分|ふん}でつくよ。', kidTip: 'フードデリバリーのデリバリー！動詞は deliver（とどける）。' },
+  { id: 'v20', biome: 'sakura', type: 'word', en: 'schedule', kanaHint: 'スケジュール', shortJa: '{予定|よてい}・{予定表|よていひょう}', ja: 'いつなにをするかきめたプランやカレンダー', exampleEn: 'Let’s check our schedule for Sunday.', exampleJa: '{日曜日|にちようび}の{予定|よてい}をチェックしよう。', kidTip: 'スケジュールちょうのスケジュール。つづりは sch でスタート！' },
+  { id: 'v21', biome: 'sakura', type: 'word', en: 'local', kanaHint: 'ローカル', shortJa: '{地元|じもと}の・その{地域|ちいき}の', ja: 'じぶんのすんでいるまちやまわりの', exampleEn: 'We bought fresh apples at a local market.', exampleJa: '{地元|じもと}のマーケットでしんせんなりんごを{買|か}いました。', kidTip: '「ローカル線」や「ローカルルール」もそのまちの{独自|どくじ}のものだね。' },
+  { id: 'v22', biome: 'sakura', type: 'word', en: 'traditional', kanaHint: 'トラディショナル', shortJa: '{伝統的|でんとうてき}な・むかしからの', ja: 'ずっとむかしからたいせつにうけつがれている', exampleEn: 'Kimono is a traditional Japanese clothing.', exampleJa: '{着物|きもの}は{日本|にほん}の{伝統的|でんとうてき}なふくです。', kidTip: 'お{正|しょう}{月|がつ}やおまつりなど、むかしからの文化にぴったり！' },
+  { id: 'v23', biome: 'sakura', type: 'word', en: 'borrow', kanaHint: 'ボロウ', shortJa: '（タダで）{借|か}りる', ja: 'あとでかえすやくそくで{借|か}りること', exampleEn: 'May I borrow your colored pencils?', exampleJa: 'あなたの{色|いろ}えんぴつを{借|か}りてもいいですか？', kidTip: 'borrow＝かりる、lend＝かす。おぼえまちがいやすいコンビ！' },
+  { id: 'v24', biome: 'sakura', type: 'word', en: 'receipt', kanaHint: 'レシート', shortJa: 'レシート・りょうしゅうしょ', ja: 'おかいものをしたときにもらうかみのメモ', exampleEn: 'Please keep the receipt if you want to return it.', exampleJa: 'かえしたいときはレシートをとっておいてね。', kidTip: 'まん中の p は{読|よ}まないよ！「レシート」って{発音|はつおん}するよ。' },
+
+  // Biome 3: forest (12)
+  { id: 'v25', biome: 'forest', type: 'word', en: 'environment', kanaHint: 'エンヴァイロンメント', shortJa: '{環境|かんきょう}', ja: 'まわりにある{空気|くうき}・水・もりなどのしぜん', exampleEn: 'We should protect the natural environment.', exampleJa: 'わたしたちは{自然|しぜん}{環境|かんきょう}をまもるべきです。', kidTip: '英検準2級のトップクラス頻出単語！長くてむずかしいけど{音|おと}で覚えよう。' },
+  { id: 'v26', biome: 'forest', type: 'word', en: 'protect', kanaHint: 'プロテクト', shortJa: 'まもる・ほごする', ja: 'きけんやこわされることからたいせつにまもること', exampleEn: 'Trees help protect the air and animals.', exampleJa: '木は{空気|くうき}やどうぶつたちをまもるのにやくだちます。', kidTip: 'スマホの「プロテクトフィルム」や、ぼうぐの「プロテクター」と同じ！' },
+  { id: 'v27', biome: 'forest', type: 'word', en: 'recycle', kanaHint: 'リサイクル', shortJa: 'リサイクルする・くりかえし{使|つか}う', ja: 'つかおわったものをあたらしいものに生まれかわらせること', exampleEn: 'My family always tries to recycle plastic bottles.', exampleJa: 'わたしの{家族|かぞく}はいつもペットボトルをリサイクルしています。', kidTip: 're（もういちど）＋ cycle（まわる）＝くるくる生まれかわる！' },
+  { id: 'v28', biome: 'forest', type: 'word', en: 'reduce', kanaHint: 'リデュース', shortJa: 'へらす・すくなくする', ja: 'ごみやつかう量をすくなくすること', exampleEn: 'We can reduce waste by using cloth bags.', exampleJa: 'ぬののバッグをつかうと、ごみをへらすことができます。', kidTip: 'エコの3R（リデュース・リユース・リサイクル）のひとつ！' },
+  { id: 'v29', biome: 'forest', type: 'word', en: 'pollution', kanaHint: 'ポリューション', shortJa: '{汚染|おせん}・よごれること', ja: 'うみや{空気|くうき}がよごれてしまうこと', exampleEn: 'Air pollution is a big problem in some cities.', exampleJa: '{空気|くうき}のよごれは、いくつかのまちで大きなもんだいです。', kidTip: 'air pollution（大気おせん）、water pollution（水しつおせん）のペアで覚えよう！' },
+  { id: 'v30', biome: 'forest', type: 'word', en: 'survive', kanaHint: 'サヴァイヴ', shortJa: '{生|い}きのこる・{生|い}きぬく', ja: 'たいへんなところでも{元気|げんき}に{生|い}きのびること', exampleEn: 'Polar bears can survive in very cold places.', exampleJa: 'シロクマはとてもさむいばしょでも{生|い}きのこることができます。', kidTip: 'マイクラの「サバイバルモード」はこの survive からきているよ！' },
+  { id: 'v31', biome: 'forest', type: 'word', en: 'species', kanaHint: 'スピーシーズ', shortJa: '（どうぶつやしょくぶつの）しゅるい', ja: 'ペンギンやイルカなど、おなじなかまのグループ', exampleEn: 'Many species of birds live in this forest.', exampleJa: 'このもりには、たくさんのしゅるいのとりがすんでいます。', kidTip: '1つでもたくさんでもつづりは同じ species（s がつく）だよ！' },
+  { id: 'v32', biome: 'forest', type: 'word', en: 'climate', kanaHint: 'クライメット', shortJa: '{気候|きこう}・そのとちのてんき', ja: 'ながいあいだの、あつい・さむい・雨がおおいなどのとくちょう', exampleEn: 'Japan has a warm climate in the south.', exampleJa: '{日本|にほん}のみなみはあたたかい{気候|きこう}です。', kidTip: 'きょうの天気は weather、まいとしのきこうは climate！' },
+  { id: 'v33', biome: 'forest', type: 'word', en: 'energy', kanaHint: 'エナジー', shortJa: 'エネルギー・げんき・{電気|でんき}', ja: 'ものをうごかしたり、ひからせたりするちから', exampleEn: 'Solar panels make clean energy from the sun.', exampleJa: 'ソーラーパネルはたいようからきれいなエネルギーをつくります。', kidTip: '「エナジードリンク」のエネルギー！つづりは y でおわるよ。' },
+  { id: 'v34', biome: 'forest', type: 'word', en: 'resource', kanaHint: 'リソース', shortJa: '{資源|しげん}・ざいりょう', ja: '水・木・エネルギーなど、生活にやく立つたいせつなもの', exampleEn: 'Water is an important resource for all living things.', exampleJa: '{水|みず}はすべての{生|い}きものにとってたいせつな{資源|しげん}です。', kidTip: 'クラフトゲームで「あつめるざいりょう・リソース」のことだよ！' },
+  { id: 'v35', biome: 'forest', type: 'word', en: 'plant', kanaHint: 'プラント', shortJa: '{植物|しょくぶつ}・（たねや木を）うえる', ja: 'はなや木のこと。また、じめんにうえること', exampleEn: 'We planted three sakura trees in the yard.', exampleJa: 'わたしたちはにわにさくらの木を3ぼんうえました。', kidTip: '名詞で「しょくぶつ」、動詞で「うえる」の両方おぼえよう！' },
+  { id: 'v36', biome: 'forest', type: 'word', en: 'save', kanaHint: 'セイヴ', shortJa: 'たすける・{節約|せつやく}する・セーブする', ja: 'みずや{電気|でんき}をムダにしないこと、いのちをたすけること', exampleEn: 'Turn off the light to save electricity.', exampleJa: '{電気|でんき}を{節約|せつやく}するためにあかりをけしましょう。', kidTip: 'ゲームの「セーブ（{保存|ほぞん}）」も save だよ！いろんな意味があるね。' },
+
+  // Biome 4: mine (12)
+  { id: 'v37', biome: 'mine', type: 'word', en: 'invent', kanaHint: 'インヴェント', shortJa: '{発明|はつめい}する', ja: 'いままでなかったあたらしいものをつくること', exampleEn: 'Who invented the first telephone?', exampleJa: 'さいしょのでんわを{発明|はつめい}したのはだれですか？', kidTip: 'invention（はつめい）、inventor（はつめいか）もなかまだよ！' },
+  { id: 'v38', biome: 'mine', type: 'word', en: 'discover', kanaHint: 'ディスカヴァー', shortJa: '{発見|はっけん}する・みつける', ja: 'かくれていたことや{新|あたら}しいしま・ほしをみつけること', exampleEn: 'Scientists discovered a new kind of frog.', exampleJa: 'かがくしゃたちが{新|あたら}しいしゅるいのカエルを{発見|はっけん}しました。', kidTip: 'dis（とる）＋ cover（ふた）＝ふたをとってみつける！' },
+  { id: 'v39', biome: 'mine', type: 'word', en: 'health', kanaHint: 'ヘルス', shortJa: '{健康|けんこう}・からだのちょうし', ja: 'からだもこころもげんきでいること', exampleEn: 'Getting enough sleep is important for your health.', exampleJa: 'じゅうぶんねることは、あなたの{健康|けんこう}にたいせつです。', kidTip: 'healthy（けんこうな）とセットでよく{出|で}るよ！' },
+  { id: 'v40', biome: 'mine', type: 'word', en: 'volunteer', kanaHint: 'ボランティア', shortJa: 'ボランティア・お手伝いする人', ja: 'おかねをもらわずにみんなのためにお手伝いすること', exampleEn: 'She works as a volunteer at an animal shelter.', exampleJa: 'かのじょはペットをまもるおうちでボランティアをしています。', kidTip: '日本語でも「ボランティア」だね。長文にもよくとうじょうするよ！' },
+  { id: 'v41', biome: 'mine', type: 'word', en: 'community', kanaHint: 'コミュニティ', shortJa: '{地域|ちいき}・みんなのなかま', ja: 'おなじまちやすきなことでつながっている人たち', exampleEn: 'Our community cleaned up the park together.', exampleJa: 'わたしたちの{地域|ちいき}のみんなでいっしょに{公園|こうえん}をそうじしました。', kidTip: 'ゲームの「コミュニティ」もおなじすきなものをもつグループのこと！' },
+  { id: 'v42', biome: 'mine', type: 'word', en: 'technology', kanaHint: 'テクノロジー', shortJa: '{科学技術|かがくぎじゅつ}', ja: 'ロボット・スマホ・AIなどのすごいぎじゅつ', exampleEn: 'Modern technology makes our lives easier.', exampleJa: '{今|いま}の{技術|ぎじゅつ}はわたしたちのくらしをラクにしてくれます。', kidTip: '「テック（tech）」って短くいわれることもあるよ！' },
+  { id: 'v43', biome: 'mine', type: 'word', en: 'increase', kanaHint: 'インクリース', shortJa: 'ふえる・ふやす', ja: 'かずやりょうがどんどんおおくなること', exampleEn: 'The number of bicycle riders is increasing.', exampleJa: 'じてんしゃにのる人の{数|かず}がふえています。', kidTip: 'in（中へ）ふえていく＝ふえる！反対は decrease（へる）だよ。' },
+  { id: 'v44', biome: 'mine', type: 'word', en: 'habit', kanaHint: 'ハビット', shortJa: '{習慣|しゅうかん}・まいにちのくせ', ja: 'まいにちあたりまえのようにくりかえしていること', exampleEn: 'Brushing teeth after lunch is a good habit.', exampleJa: 'おひるごはんのあとにハミガキするのはよい{習慣|しゅうかん}です。', kidTip: 'まいにち1かいクエストするのも、すごい「good habit」だね！' },
+  { id: 'v45', biome: 'mine', type: 'word', en: 'solution', kanaHint: 'ソリューション', shortJa: '{解決策|かいけつさく}・こたえ', ja: 'こまったもんだいをなおすためのよいアイデア', exampleEn: 'We finally found a solution to the problem.', exampleJa: 'やっとそのもんだいの{解決策|かいけつさく}をみつけました。', kidTip: '動詞は solve（とく・かいけつする）。クイズのこたえも solution！' },
+  { id: 'v46', biome: 'mine', type: 'word', en: 'disease', kanaHint: 'ディジーズ', shortJa: '{病気|びょうき}', ja: 'かぜよりおもいようなからだのびょうき', exampleEn: 'Washing hands helps prevent disease.', exampleJa: 'てあらいは{病気|びょうき}をふせぐのにやくだちます。', kidTip: 'dis（ない）＋ ease（らく・あんしん）＝からだがつらい＝病気。' },
+  { id: 'v47', biome: 'mine', type: 'word', en: 'research', kanaHint: 'リサーチ', shortJa: '{研究|けんきゅう}・くわしく{調|しら}べる', ja: 'ほんやインターネット、じっけんでしっかり{調|しら}べること', exampleEn: 'They are doing research on deep-sea fish.', exampleJa: 'かれらはしんかいぎょの{研究|けんきゅう}をしています。', kidTip: '「リサーチする」ってテレビやニュースでもいうよね！' },
+  { id: 'v48', biome: 'mine', type: 'word', en: 'benefit', kanaHint: 'ベネフィット', shortJa: 'よいところ・メリット', ja: 'うれしいこと、ためになるいいこと', exampleEn: 'Reading books has many benefits for kids.', exampleJa: 'ほんをよむことは、こどもたちにたくさんのいいことがあります。', kidTip: 'いいところ＝メリット＝benefit！ライティングでもつかえるよ。' },
+
+  // Biome 5: sky (12 idioms)
+  { id: 'v49', biome: 'sky', type: 'idiom', en: 'look forward to', kanaHint: 'ルック フォワード トゥ', shortJa: '〜をたのしみに{待|ま}つ', ja: 'まえをむいてワクワクしながらまつこと', exampleEn: 'I look forward to seeing you next week.', exampleJa: '{来週|らいしゅう}あなたにあえるのをたのしみにしています。', kidTip: 'うしろには名詞か「〜ing」がくるよ！（seeing you みたいに）' },
+  { id: 'v50', biome: 'sky', type: 'idiom', en: 'take care of', kanaHint: 'テイク ケア オブ', shortJa: '〜のおせわをする', ja: 'ペットやちいさい子などをたいせつにみてあげること', exampleEn: 'Mina takes care of her little brother.', exampleJa: 'ミナはおとうとのおせわをしています。', kidTip: '「ケアしてあげる」＝おせわをする・気をつける！' },
+  { id: 'v51', biome: 'sky', type: 'idiom', en: 'give up', kanaHint: 'ギヴ アップ', shortJa: 'あきらめる・やめる', ja: '「もうできない！」とおもってやめてしまうこと', exampleEn: 'Don’t give up! You can solve this puzzle.', exampleJa: 'あきらめないで！このパズルはとけるよ。', kidTip: '「ギブアップ！」は日本語でもよくつかうね。' },
+  { id: 'v52', biome: 'sky', type: 'idiom', en: 'be interested in', kanaHint: 'ビー インタレスティド イン', shortJa: '〜に{興味|きょうみ}がある', ja: '「おもしろそう！もっと知りたい！」とおもうこと', exampleEn: 'I am interested in making 3D games.', exampleJa: 'わたしは3Dゲームをつくることに{興味|きょうみ}があります。', kidTip: 'in のうしろに、すきなことややってみたいことを入れるよ！' },
+  { id: 'v53', biome: 'sky', type: 'idiom', en: 'run out of', kanaHint: 'ラン アウト オブ', shortJa: '〜がなくなる・つきる', ja: 'もっていたものをつかいきってゼロになること', exampleEn: 'We ran out of milk, so let’s buy some.', exampleJa: 'ぎゅうにゅうがなくなったから、{買|か}いにいこう。', kidTip: 'おさいふやスタミナから「走って外に出ちゃう」イメージ！' },
+  { id: 'v54', biome: 'sky', type: 'idiom', en: 'come up with', kanaHint: 'カム アップ ウィズ', shortJa: '（アイデアを）おもいつく', ja: 'あたまの中からよいアイデアがポンッと出ること', exampleEn: 'Ken came up with a clever idea.', exampleJa: 'ケンはかしこいアイデアをおもいつきました。', kidTip: 'アイデアが「上にポッと出てくる（come up）」イメージ！' },
+  { id: 'v55', biome: 'sky', type: 'idiom', en: 'find out', kanaHint: 'ファインド アウト', shortJa: '（{調|しら}べて）わかる・みつけだす', ja: 'かくれていたひみつやほんとうのことを{知|し}ること', exampleEn: 'I found out when the concert starts.', exampleJa: 'コンサートがいつはじまるかを{調|しら}べてわかりました。', kidTip: '「そとへみつけだす」＝しんじつがわかる！' },
+  { id: 'v56', biome: 'sky', type: 'idiom', en: 'depend on', kanaHint: 'ディペンド オン', shortJa: '〜しだいだ・〜をたよる', ja: 'ほかのものによってかわること、またはだれかにたよること', exampleEn: 'Our picnic depends on the weather.', exampleJa: 'わたしたちのピクニックはお{天気|てんき}しだいです。', kidTip: 'It depends on you!（きみしだいだよ！）と会話でもよくつかうよ。' },
+  { id: 'v57', biome: 'sky', type: 'idiom', en: 'instead of', kanaHint: 'インステッド オブ', shortJa: '〜のかわりに', ja: 'Aではなくて、Bのほうをえらぶこと', exampleEn: 'Let’s walk instead of taking the bus.', exampleJa: 'バスにのるかわりに、あるいていこう。', kidTip: 'ライティングで理由をかくときにもかっこいい表現だよ！' },
+  { id: 'v58', biome: 'sky', type: 'idiom', en: 'be able to', kanaHint: 'ビー エイブル トゥ', shortJa: '〜することができる', ja: 'can とおなじいみ。will のあとにつかえるよ！', exampleEn: 'You will be able to read long stories soon.', exampleJa: 'もうすぐ{長|なが}いおはなしも{読|よ}めるようになるよ。', kidTip: 'will can はダメなので、will be able to にするルールが超テストに出る！' },
+  { id: 'v59', biome: 'sky', type: 'idiom', en: 'make sure', kanaHint: 'メイク シュア', shortJa: 'たしかめる・かならず〜する', ja: '「まちがいないかな？」としっかりチェックすること', exampleEn: 'Make sure you lock the door before leaving.', exampleJa: '出かけるまえに、かならずカギをしめてね。', kidTip: 'sure（たしかな）にする＝しっかりたしかめる！' },
+  { id: 'v60', biome: 'sky', type: 'idiom', en: 'because of', kanaHint: 'ビコーズ オブ', shortJa: '〜が{原因|げんいん}で・〜のおかげで', ja: 'うしろに{名詞|めいし}をおいて、りゆうをつたえること', exampleEn: 'The game was canceled because of the heavy rain.', exampleJa: 'おおあめのせいで、{試合|しあい}はちゅうしになりました。', kidTip: 'because はうしろに文、because of はうしろに「ことば（名詞）」がくるよ！' }
+];
+// Clean duplicate property if any in v48 (safe in JS anyway, let's ensure clean object on load)
+VOCAB_DATA[47] = { id: 'v48', biome: 'mine', type: 'word', en: 'benefit', kanaHint: 'ベネフィット', shortJa: 'よいところ・メリット', ja: 'うれしいこと、ためになるいいこと', exampleEn: 'Reading books has many benefits for kids.', exampleJa: 'ほんをよむことは、こどもたちにたくさんのいいことがあります。', kidTip: 'いいところ＝メリット＝benefit！ライティングでもつかえるよ。' };
+
+// ---------- 4. READING ADVENTURE DATA (5 ORIGINAL PASSAGES × 3 QUESTIONS) ----------
+const READING_DATA = [
+  {
+    id: 'r01',
+    kind: 'Eメール',
+    icon: '✉️',
+    color: '#e0f2fe',
+    title: 'A Trip to the Robot Museum',
+    titleJa: 'ロボット{博物館|はくぶつかん}への{旅|たび}',
+    levelTag: 'メール問題',
+    glossary: {
+      museum: { en: 'museum', ja: '{博物館|はくぶつかん}', tip: 'いろいろなしりょうを{見|み}られるばしょ' },
+      exhibition: { en: 'exhibition', ja: 'てんじかい・てんじコーナー', tip: '作品やロボットをならべてみせるところ' },
+      guide: { en: 'guide', ja: 'ガイド・あんないやく', tip: 'いろんなことをおしえてくれる人' },
+      excited: { en: 'excited', ja: 'ワクワクしている', tip: 'たのしみでむねがドキドキすること！' },
+      workshop: { en: 'workshop', ja: '{体験|たいけん}きょうしつ', tip: 'じっさいに手をつかってつくるきょうしつ' }
+    },
+    paragraphs: [
+      {
+        hint: 'ユイからエミリーへのメール。{先週末|せんしゅうまつ}におとうさんとロボット{博物館|はくぶつかん}へいったことをつたえているよ。',
+        sentences: [
+          { id: 'r1_s1', en: 'Hi Emily, how are you doing?' },
+          { id: 'r1_s2', en: 'Last Saturday, I went to the new Robot Museum with my dad.' },
+          { id: 'r1_s3', en: 'There was a special exhibition about helper robots that can clean rooms and cook simple meals.' }
+        ]
+      },
+      {
+        hint: 'ガイドロボットや、おえかきロボットのワークショップでつくったものについてかいているよ。',
+        sentences: [
+          { id: 'r1_s4', en: 'A cute small robot worked as a guide and spoke both Japanese and English!' },
+          { id: 'r1_s5', en: 'In the afternoon, I joined a workshop and built a tiny moving car using plastic blocks.' },
+          { id: 'r1_s6', en: 'At first, my car did not move, so I felt nervous, but the staff encouraged me and helped fix the wheel.' }
+        ]
+      },
+      {
+        hint: '{最後|さいご}に、{来月|らいげつ}エミリーがきたら{一緒|いっしょ}に{行|い}きたいとかいているよ。',
+        sentences: [
+          { id: 'r1_s7', en: 'When my car finally moved, I was so excited!' },
+          { id: 'r1_s8', en: 'I bought a robot sticker for you at the gift shop.' },
+          { id: 'r1_s9', en: 'When you visit Japan next month, let’s go there together!' }
+        ]
+      }
+    ],
+    questions: [
+      {
+        q: 'Who did Yui go to the Robot Museum with?',
+        qJa: 'ユイはだれとロボット{博物館|はくぶつかん}へいきましたか？',
+        choices: ['Her friend Emily', 'Her dad', 'Her school teacher', 'Her little brother'],
+        answerIndex: 1,
+        evidenceSentenceId: 'r1_s2',
+        explanationJa: '2ばんめの文に "with my dad"（おとうさんと）と書いてあるよ！'
+      },
+      {
+        q: 'Why did Yui feel nervous at the workshop?',
+        qJa: 'ユイはなぜワークショップでドキドキ（しんぱい）しましたか？',
+        choices: ['She lost her sticker.', 'The guide robot spoke fast.', 'Her tiny car did not move at first.', 'There were no plastic blocks left.'],
+        answerIndex: 2,
+        evidenceSentenceId: 'r1_s6',
+        explanationJa: '"At first, my car did not move, so I felt nervous"（さいしょ車がうごかなかったので）がこたえだよ！'
+      },
+      {
+        q: 'What did Yui buy for Emily?',
+        qJa: 'ユイはエミリーのために{何|なに}を{買|か}いましたか？',
+        choices: ['A small guide robot', 'A cooking book', 'A plastic block car', 'A robot sticker'],
+        answerIndex: 3,
+        evidenceSentenceId: 'r1_s8',
+        explanationJa: '"I bought a robot sticker for you"（ロボットのステッカーをかったよ）に書いてあるね！'
+      }
+    ]
+  },
+  {
+    id: 'r02',
+    kind: 'ポスター・お知らせ',
+    icon: '📌',
+    color: '#fce7f3',
+    title: 'School Eco-Craft Club',
+    titleJa: '{学校|がっこう}のエコ・クラフトクラブ',
+    levelTag: 'おしらせ問題',
+    glossary: {
+      recycle: { en: 'recycle', ja: 'リサイクルする', tip: 'つかいおわったものをまたつかうこと' },
+      materials: { en: 'materials', ja: 'ざいりょう', tip: 'クラフトにつかうペットボトルやぬのなど' },
+      beginners: { en: 'beginners', ja: 'はじめての人（しょしんしゃ）', tip: 'まだやったことがない人' },
+      register: { en: 'register', ja: 'もうしこむ・とうろくする', tip: '「さんかします！」となまえをかくこと' },
+      reduce: { en: 'reduce', ja: 'へらす', tip: 'ごみをすくなくすること' }
+    },
+    paragraphs: [
+      {
+        hint: '木曜日のほうかごにある「エコ・クラフトクラブ」の{案内|あんない}。ごみをへらしてかわいいものをつくるよ！',
+        sentences: [
+          { id: 'r2_s1', en: 'Do you love making cute things and helping our planet?' },
+          { id: 'r2_s2', en: 'Join the School Eco-Craft Club and learn how to recycle everyday materials!' },
+          { id: 'r2_s3', en: 'Our goal is to reduce waste by turning old items into useful crafts.' }
+        ]
+      },
+      {
+        hint: 'いつ・どこで・なにをつくるかが書いてあるよ。はじめてでもだいじょうぶ！',
+        sentences: [
+          { id: 'r2_s4', en: 'We meet every Thursday from 3:30 p.m. to 4:45 p.m. in Art Room 2.' },
+          { id: 'r2_s5', en: 'This month, we will make animal pen holders from plastic bottles and colorful bags from old T-shirts.' },
+          { id: 'r2_s6', en: 'All beginners are welcome, and the teachers will prepare scissors and glue.' }
+        ]
+      },
+      {
+        hint: '{参加|さんか}したいときの{約束|やくそく}ともうしこみ{締切|しめき}りの日。',
+        sentences: [
+          { id: 'r2_s7', en: 'Please bring one clean plastic bottle or an old T-shirt from home.' },
+          { id: 'r2_s8', en: 'To register, write your name on the list outside the library by May 15.' }
+        ]
+      }
+    ],
+    questions: [
+      {
+        q: 'When does the Eco-Craft Club meet?',
+        qJa: 'エコ・クラフトクラブはいつあつまりますか？',
+        choices: ['Every Monday morning', 'Every Thursday afternoon', 'Every Saturday afternoon', 'Every Sunday morning'],
+        answerIndex: 1,
+        evidenceSentenceId: 'r2_s4',
+        explanationJa: '"every Thursday from 3:30 p.m. to 4:45 p.m."（まいしゅう木曜日のごご）だよ！'
+      },
+      {
+        q: 'What should students bring from home?',
+        qJa: '{生徒|せいと}はおうちからなにを持ってくるべきですか？',
+        choices: ['Scissors and glue', 'A new T-shirt', 'A clean plastic bottle or an old T-shirt', 'Colored pencils and paper'],
+        answerIndex: 2,
+        evidenceSentenceId: 'r2_s7',
+        explanationJa: 'はさみやのりは先生がよういしてくれるよ！持ってくるのはペットボトルか古いTシャツだね。'
+      },
+      {
+        q: 'Where can students register for the club?',
+        qJa: 'クラブのもうしこみはどこでできますか？',
+        choices: ['Inside Art Room 2', 'Outside the library', 'At the school gate', 'In the gym'],
+        answerIndex: 1,
+        evidenceSentenceId: 'r2_s8',
+        explanationJa: '"on the list outside the library"（{図書館|としょかん}の外のリスト）にかいてあるよ！'
+      }
+    ]
+  },
+  {
+    id: 'r03',
+    kind: 'いきものコラム',
+    icon: '🦎',
+    color: '#d1fae5',
+    title: 'Why Axolotls Are Special',
+    titleJa: 'ウーパールーパーがとくべつな{理由|りゆう}',
+    levelTag: '説明文',
+    glossary: {
+      popular: { en: 'popular', ja: '{人気|にんき}がある', tip: 'たくさんの人にすきっていわれていること' },
+      amazing: { en: 'amazing', ja: 'おどろくほどすごい', tip: '「わあ、すごい！」ってかんじること' },
+      regrow: { en: 'regrow', ja: 'もういちどはえてくる', tip: 're（もういちど）＋ grow（そだつ）' },
+      survive: { en: 'survive', ja: '{生|い}きのこる', tip: 'しぜんの中で{元気|げんき}にくらすこと' },
+      protect: { en: 'protect', ja: 'まもる', tip: 'きけんから守ってあげること' }
+    },
+    paragraphs: [
+      {
+        hint: 'ウーパールーパーはかわいいえがおが人気。もとはメキシコの{湖|みずうみ}にすんでいたよ。',
+        sentences: [
+          { id: 'r3_s1', en: 'The axolotl is a cute water animal that is very popular in video games and cartoons.' },
+          { id: 'r3_s2', en: 'It looks like it is always smiling, and it wears pink feathery gills on its head.' },
+          { id: 'r3_s3', en: 'In the wild, axolotls originally live in clean lakes near Mexico City.' }
+        ]
+      },
+      {
+        hint: 'ウーパールーパーのふしぎなパワー！手やあし、しっぽが{傷|きず}ついても{再生|さいせい}できるんだ！',
+        sentences: [
+          { id: 'r3_s4', en: 'Scientists are very interested in axolotls because they have an amazing power.' },
+          { id: 'r3_s5', en: 'If an axolotl loses a leg or part of its tail, it can regrow a new one in a few weeks!' },
+          { id: 'r3_s6', en: 'Studying this skill may help doctors discover better ways to help sick people in the future.' }
+        ]
+      },
+      {
+        hint: 'さいきんは{湖|みずうみ}の水がよごれて、やせいの数がへっているよ。みんなで見守ろう。',
+        sentences: [
+          { id: 'r3_s7', en: 'However, wild axolotls are now in danger because of water pollution in their lakes.' },
+          { id: 'r3_s8', en: 'Today, volunteers and scientists are working hard to clean the lakes so axolotls can survive and grow safely.' }
+        ]
+      }
+    ],
+    questions: [
+      {
+        q: 'Where do wild axolotls originally live?',
+        qJa: 'やせいのウーパールーパーはもともとどこにすんでいますか？',
+        choices: ['In cold oceans', 'In lakes near Mexico City', 'In rivers in Japan', 'In snowy mountains'],
+        answerIndex: 1,
+        evidenceSentenceId: 'r3_s3',
+        explanationJa: '"in clean lakes near Mexico City"（メキシコシティ近くのきれいなみずうみ）だよ！'
+      },
+      {
+        q: 'What amazing power do axolotls have?',
+        qJa: 'ウーパールーパーにはどんなすごいパワーがありますか？',
+        choices: ['They can fly in the sky.', 'They can glow in the dark.', 'They can regrow a lost leg or tail.', 'They can live without water.'],
+        answerIndex: 2,
+        evidenceSentenceId: 'r3_s5',
+        explanationJa: '"it can regrow a new one in a few weeks"（なくした手やあし、しっぽをまたはやすことができる）がすごいひみつ！'
+      },
+      {
+        q: 'Why are wild axolotls in danger today?',
+        qJa: 'いま、やせいのウーパールーパーがピンチなのはなぜですか？',
+        choices: ['Because of water pollution', 'Because they smile too much', 'Because lakes are too cold', 'Because scientists stopped studying them'],
+        answerIndex: 0,
+        evidenceSentenceId: 'r3_s7',
+        explanationJa: '"because of water pollution in their lakes"（みずうみの水がよごれているから）だよ！'
+      }
+    ]
+  },
+  {
+    id: 'r04',
+    kind: 'みらいの科学',
+    icon: '🏙️',
+    color: '#ede9fe',
+    title: 'Vertical Farms in Big Cities',
+    titleJa: '大きなまちの「タテ型{農場|のうじょう}」',
+    levelTag: '説明文',
+    glossary: {
+      vertical: { en: 'vertical', ja: 'タテ（じょうげ）の', tip: 'ビルみたいに上に高くかさねるかたち' },
+      indoor: { en: 'indoor', ja: 'へやの中・おくないの', tip: 'in（中）＋ door（ドア）' },
+      weather: { en: 'weather', ja: 'お{天気|てんき}', tip: 'あめ・はれ・たいふうなど' },
+      electricity: { en: 'electricity', ja: '{電気|でんき}', tip: 'あかりやエアコンをうごかすちから' },
+      fresh: { en: 'fresh', ja: 'しんせんな・とれたての', tip: 'ピカピカできたてのやさい！' }
+    },
+    paragraphs: [
+      {
+        hint: 'まちのまん中にあるビルのへやで、たなをたくさんかさねてやさいをそだてる「タテ型のうじょう」がふえているよ。',
+        sentences: [
+          { id: 'r4_s1', en: 'In big cities, it is hard to find wide land for growing vegetables.' },
+          { id: 'r4_s2', en: 'That is why some companies have started building "vertical farms" inside tall buildings.' },
+          { id: 'r4_s3', en: 'In these indoor farms, plants grow on many shelves stacked one above another.' }
+        ]
+      },
+      {
+        hint: 'いいところが2つ。お天気のえいきょうをうけないし、水もすくなくてすむんだって！',
+        sentences: [
+          { id: 'r4_s4', en: 'Vertical farms have several great benefits.' },
+          { id: 'r4_s5', en: 'First, the plants do not depend on the weather, so farmers can grow food all year even during typhoons.' },
+          { id: 'r4_s6', en: 'Second, these farms reuse water, so they use much less water than traditional farms.' }
+        ]
+      },
+      {
+        hint: 'もんだいもあるよ。LEDライトの電気代がかかるから、たいようのエネルギーをつかうくふうをしているよ。',
+        sentences: [
+          { id: 'r4_s7', en: 'On the other hand, LED lights need a lot of electricity.' },
+          { id: 'r4_s8', en: 'To solve this problem, some farms are beginning to use solar energy so people in cities can enjoy fresh vegetables every day.' }
+        ]
+      }
+    ],
+    questions: [
+      {
+        q: 'How do plants grow in a vertical farm?',
+        qJa: 'タテ型のうじょうでは、やさいはどうやってそだてますか？',
+        choices: ['Under the ocean', 'On shelves stacked inside buildings', 'In the desert with no water', 'Only during summer'],
+        answerIndex: 1,
+        evidenceSentenceId: 'r4_s3',
+        explanationJa: '"on many shelves stacked one above another"（たなをかさねたところでそだてる）がこたえだよ！'
+      },
+      {
+        q: 'What is ONE benefit of vertical farms?',
+        qJa: 'タテ型のうじょうのいいところはどれですか？',
+        choices: ['They use zero electricity.', 'They only grow fruit trees.', 'They do not depend on the weather.', 'They need a lot of wide land.'],
+        answerIndex: 2,
+        evidenceSentenceId: 'r4_s5',
+        explanationJa: '"the plants do not depend on the weather"（お天気しだいにならないので、1年じゅうそだてられる）だよ！'
+      },
+      {
+        q: 'What are some farms doing to solve the electricity problem?',
+        qJa: '電気のおおいもんだいをかいけつするために、なにをはじめていますか？',
+        choices: ['Closing the farms in winter', 'Using solar energy', 'Growing fewer vegetables', 'Opening farms far away'],
+        answerIndex: 1,
+        evidenceSentenceId: 'r4_s8',
+        explanationJa: '"some farms are beginning to use solar energy"（たいようエネルギーをつかいはじめている）だね！'
+      }
+    ]
+  },
+  {
+    id: 'r05',
+    kind: 'ストーリー',
+    icon: '📖',
+    color: '#fef3c7',
+    title: 'Mina’s First Volunteer Day',
+    titleJa: 'ミナのはじめてのボランティアの{日|ひ}',
+    levelTag: 'ものがたり',
+    glossary: {
+      community: { en: 'community', ja: '{地域|ちいき}・みんなのなかま', tip: 'おなじまちにすむ人たち' },
+      elderly: { en: 'elderly', ja: 'おじいさん・おばあさん', tip: 'としをとったやさしい人たち' },
+      tablet: { en: 'tablet', ja: 'タブレット', tip: 'iPad みたいなタッチできるパソコン' },
+      patiently: { en: 'patiently', ja: 'やさしく・あせらずに', tip: 'おこらないでゆっくりまつこと' },
+      proud: { en: 'proud', ja: '{誇|ほこ}りに思う', tip: 'じぶんのがんばりをうれしく思うきもち' }
+    },
+    paragraphs: [
+      {
+        hint: 'ミナはまちのセンターで、おじいさん・おばあさんにタブレットをおしえるボランティアにちょうせんしたよ。',
+        sentences: [
+          { id: 'r5_s1', en: 'Last weekend, Mina joined a community volunteer program for the first time.' },
+          { id: 'r5_s2', en: 'Her job was to help elderly people learn how to use a tablet.' },
+          { id: 'r5_s3', en: 'Before starting, she felt nervous because she was afraid she could not explain things well.' }
+        ]
+      },
+      {
+        hint: 'ミスター・サトウがお孫さんのしゃしんをおくるのにこまっていたので、ミナがゆっくりおしえたよ。',
+        sentences: [
+          { id: 'r5_s4', en: 'Soon, a kind man named Mr. Sato sat next to her and said, "I want to send a photo to my grandson."' },
+          { id: 'r5_s5', en: 'Mina smiled and explained each step patiently using easy words.' },
+          { id: 'r5_s6', en: 'When the photo was finally sent, Mr. Sato clapped his hands and said, "Thank you so much!"' }
+        ]
+      },
+      {
+        hint: 'かえりみち、ミナはとってもほこらしいきもちになって、つぎの日よう日もいきたいとおもったよ。',
+        sentences: [
+          { id: 'r5_s7', en: 'On her way home, Mina felt very proud of herself.' },
+          { id: 'r5_s8', en: 'She decided to come back again next Sunday and help more people in her town.' }
+        ]
+      }
+    ],
+    questions: [
+      {
+        q: 'What was Mina’s volunteer job?',
+        qJa: 'ミナのボランティアのおしごとはなんでしたか？',
+        choices: ['Cleaning a big park', 'Helping elderly people use a tablet', 'Taking care of lost dogs', 'Cooking lunch at a center'],
+        answerIndex: 1,
+        evidenceSentenceId: 'r5_s2',
+        explanationJa: '"help elderly people learn how to use a tablet"（タブレットのつかいかたをおしえること）だよ！'
+      },
+      {
+        q: 'What did Mr. Sato want to do?',
+        qJa: 'サトウさんはなにをしたいと思っていましたか？',
+        choices: ['Play a racing game', 'Read an English story', 'Send a photo to his grandson', 'Buy a new tablet'],
+        answerIndex: 2,
+        evidenceSentenceId: 'r5_s4',
+        explanationJa: '"I want to send a photo to my grandson."（まごにしゃしんをおくりたい）に書いてあるね！'
+      },
+      {
+        q: 'How did Mina feel on her way home?',
+        qJa: 'かえりみち、ミナはどんなきもちでしたか？',
+        choices: ['She felt proud of herself.', 'She felt tired and bored.', 'She felt nervous about Mr. Sato.', 'She wanted to give up.'],
+        answerIndex: 0,
+        evidenceSentenceId: 'r5_s7',
+        explanationJa: '"Mina felt very proud of herself."（とてもほこらしい・うれしいきもち）だったよ！'
+      }
+    ]
+  }
+];
+
+// ---------- 5. WRITING CRAFT DATA (6 PROMPTS: 3 OPINION + 3 EMAIL) ----------
+const WRITING_DATA = [
+  {
+    id: 'w01',
+    type: 'opinion',
+    icon: '🎮',
+    label: 'いけん作文',
+    title: 'Video Games for Kids',
+    promptEn: 'Do you think playing video games is good for children?',
+    promptJa: '「こどもがテレビゲームやアプリゲームをするのはよいことだとおもいますか？」',
+    minWords: 30,
+    maxWords: 60,
+    keywords: ['think', 'first', 'second'],
+    slots: [
+      {
+        label: 'いけん（さんせい / はんたい）',
+        options: [
+          { en: 'I think playing video games is good for children.', ja: 'ゲームはこどもにとってよいと{思|おも}います。' },
+          { en: 'I do not think playing video games is always good for children.', ja: 'ゲームはいつでもよいとは{思|おも}いません。' },
+          { en: 'In my opinion, playing video games can be good if we set a time limit.', ja: '{時間|じかん}をきめれば、ゲームはよいと{思|おも}います。' }
+        ]
+      },
+      {
+        label: 'りゆう 1（First, ...）',
+        options: [
+          { en: 'First, some games help kids learn English and be creative.', ja: 'まず、{英語|えいご}をまなんだり、そうぞうりょくがのびるからです。' },
+          { en: 'First, kids can play together and make good friends online.', ja: 'まず、ともだちとあそんでなかよくなれるからです。' },
+          { en: 'First, playing games too long can be bad for children’s eyes.', ja: 'まず、ながくやりすぎると目によくないからです。' },
+          { en: 'First, some children forget to do their homework.', ja: 'まず、しゅくだいをわすれてしまうことがあるからです。' }
+        ]
+      },
+      {
+        label: 'りゆう 2（Second, ...）',
+        options: [
+          { en: 'Second, building things in games is fun and helps us solve problems.', ja: 'つぎに、ものをつくるゲームはもんだいをとく力がつくからです。' },
+          { en: 'Second, it is a nice way to relax after studying hard.', ja: 'つぎに、べんきょうのあとにリラックスできるからです。' },
+          { en: 'Second, children need time to exercise outside every day.', ja: 'つぎに、{毎日|まいにち}そとでからだをうごかす{時間|じかん}がたいせつだからです。' },
+          { en: 'Second, getting enough sleep is important for their health.', ja: 'つぎに、{健康|けんこう}のためにしっかりねることがたいせつだからです。' }
+        ]
+      },
+      {
+        label: 'まとめ',
+        options: [
+          { en: 'For these reasons, I think video games are good for children.', ja: 'これらのりゆうで、ゲームはよいと{思|おも}います。' },
+          { en: 'Therefore, children should enjoy games with good habits.', ja: 'だから、よい{習慣|しゅうかん}でゲームをたのしむべきです。' },
+          { en: 'That is why I do not think playing games too much is good.', ja: 'それが、やりすぎはよくないと{思|おも}うりゆうです。' }
+        ]
+      }
+    ],
+    modelEn: 'I think playing video games is good for children. First, some games help kids learn English and be creative. Second, building things in games is fun and helps us solve problems. For these reasons, I think video games are good for children.',
+    modelJa: 'わたしはゲームはこどもにとってよいと{思|おも}います。まず、{英語|えいご}をまなんだりそうぞうりょくがのびるからです。つぎに、ものをつくるゲームはもんだいをとくちからがつくからです。これらのりゆうで、ゲームはよいと{思|おも}います。'
+  },
+  {
+    id: 'w02',
+    type: 'opinion',
+    icon: '📚',
+    label: 'いけん作文',
+    title: 'Reading Books Every Day',
+    promptEn: 'Do you think children should read books every day?',
+    promptJa: '「こどもはまいにち{本|ほん}を{読|よ}むべきだとおもいますか？」',
+    minWords: 30,
+    maxWords: 60,
+    keywords: ['think', 'first', 'second'],
+    slots: [
+      {
+        label: 'いけん',
+        options: [
+          { en: 'I think children should read books every day.', ja: 'こどもは{毎日|まいにち}{本|ほん}をよむべきだと{思|おも}います。' },
+          { en: 'I agree that reading every day is a great habit for kids.', ja: '{毎日|まいにち}どくしょすることはすばらしい{習慣|しゅうかん}だと{思|おも}います。' },
+          { en: 'I do not think children have to read books every single day.', ja: 'まいにちむりに{本|ほん}をよまなくてもよいと{思|おも}います。' }
+        ]
+      },
+      {
+        label: 'りゆう 1（First, ...）',
+        options: [
+          { en: 'First, reading helps children learn many new words.', ja: 'まず、あたらしい{言葉|ことば}をたくさんおぼえられるからです。' },
+          { en: 'First, stories can give us exciting ideas and dreams.', ja: 'まず、おはなしがワクワクするアイデアやゆめをくれるからです。' },
+          { en: 'First, kids are sometimes very busy with school and clubs.', ja: 'まず、{学校|がっこう}やクラブでいそがしい日もあるからです。' }
+        ]
+      },
+      {
+        label: 'りゆう 2（Second, ...）',
+        options: [
+          { en: 'Second, it is relaxing and good for our eyes before sleep.', ja: 'つぎに、ねるまえにリラックスできて目にもいいからです。' },
+          { en: 'Second, we can learn about science, animals, and different countries.', ja: 'つぎに、かがくやどうぶつ、いろんな{国|くに}のことがわかるからです。' },
+          { en: 'Second, we can also learn from videos and real experiences.', ja: 'つぎに、どうがやたいけんからもまなぶことができるからです。' }
+        ]
+      },
+      {
+        label: 'まとめ',
+        options: [
+          { en: 'For these reasons, I think reading books every day is very important.', ja: 'これらのりゆうで、{毎日|まいにち}のどくしょはとてもたいせつです。' },
+          { en: 'Therefore, kids should try to enjoy reading a little every day.', ja: 'だから、{毎日|まいにち}すこしずつどくしょをたのしむといいです。' }
+        ]
+      }
+    ],
+    modelEn: 'I think children should read books every day. First, reading helps children learn many new words. Second, we can learn about science, animals, and different countries. For these reasons, I think reading books every day is very important.',
+    modelJa: 'わたしはこどもは{毎日|まいにち}{本|ほん}をよむべきだと{思|おも}います。まず、あたらしいことばをたくさんおぼえられるからです。つぎに、かがくやどうぶつ、いろんな{国|くに}のことをまなべるからです。これらのりゆうで、とてもたいせつだと{思|おも}います。'
+  },
+  {
+    id: 'w03',
+    type: 'opinion',
+    icon: '🚲',
+    label: 'いけん作文',
+    title: 'Bicycles Instead of Cars',
+    promptEn: 'Do you think more people should ride bicycles instead of driving cars?',
+    promptJa: '「くるまの{代|か}わりに、じてんしゃにのる人がふえるべきだとおもいますか？」',
+    minWords: 30,
+    maxWords: 60,
+    keywords: ['think', 'first', 'second'],
+    slots: [
+      {
+        label: 'いけん',
+        options: [
+          { en: 'I think more people should ride bicycles instead of driving cars.', ja: 'くるまのかわりにじてんしゃにのる人がふえるべきです。' },
+          { en: 'I think riding bicycles is a great idea for short trips.', ja: 'ちかいおでかけなら、じてんしゃはいいアイデアだと{思|おも}います。' },
+          { en: 'I do not think everyone can always ride a bicycle.', ja: 'みんながいつでもじてんしゃにのれるとは{思|おも}いません。' }
+        ]
+      },
+      {
+        label: 'りゆう 1（First, ...）',
+        options: [
+          { en: 'First, bicycles do not cause air pollution, so they protect the environment.', ja: 'まず、{空気|くうき}をよごさないので、{環境|かんきょう}をまもれるからです。' },
+          { en: 'First, riding a bicycle is good exercise for our health.', ja: 'まず、じてんしゃは{健康|けんこう}のためのよい{運動|うんどう}になるからです。' },
+          { en: 'First, it is dangerous to ride a bicycle in heavy rain.', ja: 'まず、おおあめの日にじてんしゃにのるのはあぶないからです。' }
+        ]
+      },
+      {
+        label: 'りゆう 2（Second, ...）',
+        options: [
+          { en: 'Second, riding a bicycle helps people save money on gas.', ja: 'つぎに、ガソリン代を{節約|せつやく}できるからです。' },
+          { en: 'Second, there will be fewer crowded roads in big cities.', ja: 'つぎに、まちのどうろがこみにくくなるからです。' },
+          { en: 'Second, families with heavy bags sometimes need cars.', ja: 'つぎに、おもいにもつがある{家族|かぞく}にはくるまがひつようだからです。' }
+        ]
+      },
+      {
+        label: 'まとめ',
+        options: [
+          { en: 'Therefore, I believe more people should choose bicycles.', ja: 'だから、もっと多くの人がじてんしゃをえらぶべきです。' },
+          { en: 'For these reasons, bicycles are good for both people and the Earth.', ja: 'これらのりゆうで、じてんしゃは人にもちきゅうにもよいです。' }
+        ]
+      }
+    ],
+    modelEn: 'I think more people should ride bicycles instead of driving cars. First, bicycles do not cause air pollution, so they protect the environment. Second, riding a bicycle is good exercise for our health. Therefore, I believe more people should choose bicycles.',
+    modelJa: 'わたしはくるまのかわりにじてんしゃにのる人がふえるべきだと{思|おも}います。まず、{空気|くうき}をよごさず{環境|かんきょう}をまもれるからです。つぎに、{健康|けんこう}のためにいい{運動|うんどう}になるからです。だから、もっと多くの人がじてんしゃをえらぶべきです。'
+  },
+  {
+    id: 'w04',
+    type: 'email',
+    icon: '💌',
+    label: 'Eメールへんじ',
+    title: 'Reply About Your Favorite Hobby',
+    promptEn: 'Your friend Sam asks: "What is your favorite hobby? When do you usually do it?"',
+    promptJa: 'サムからのしつもん：「いちばんすきなしゅみはなに？いつもいつやってるの？」におへんじしよう！',
+    minWords: 28,
+    maxWords: 58,
+    keywords: ['hi', 'best', 'hobby'],
+    slots: [
+      {
+        label: 'あいさつ',
+        options: [
+          { en: 'Hi Sam, thank you for your email!', ja: 'サム、メールをありがとう！' },
+          { en: 'Hi Sam, I am glad to hear from you.', ja: 'サム、メールをもらえてうれしいよ。' }
+        ]
+      },
+      {
+        label: 'しつもん 1 へのおへんじ（すきなしゅみ）',
+        options: [
+          { en: 'My favorite hobby is playing building games like Minecraft.', ja: 'わたしのしゅみはマイクラみたいなものづくりゲームです。' },
+          { en: 'My favorite hobby is drawing cute characters and making crafts.', ja: 'わたしのしゅみはかわいいキャラをえがいたりこうさくすることです。' },
+          { en: 'My favorite hobby is baking sweet cookies with my family.', ja: 'わたしのしゅみはかぞくとクッキーをやくことです。' }
+        ]
+      },
+      {
+        label: 'しつもん 2 へのおへんじ（いつ・だれと）',
+        options: [
+          { en: 'I usually enjoy it on weekends after finishing my homework.', ja: 'いつも{週末|しゅうまつ}に、しゅくだいがおわってからやっています。' },
+          { en: 'I often do it for thirty minutes after school.', ja: 'ほうかごに30{分|ふん}くらいよくやっています。' },
+          { en: 'I play it with my friends every Saturday afternoon.', ja: 'まいしゅう土曜日のごごにおともだちとあそんでいます。' }
+        ]
+      },
+      {
+        label: 'むすび',
+        options: [
+          { en: 'I look forward to hearing from you soon. Best, Hana', ja: 'またおへんじをたのしみにしているね。ハナより' },
+          { en: 'Let’s do it together someday! Best wishes, Hana', ja: 'いつか{一緒|いっしょ}にやろうね！ハナより' }
+        ]
+      }
+    ],
+    modelEn: 'Hi Sam, thank you for your email! My favorite hobby is playing building games like Minecraft. I usually enjoy it on weekends after finishing my homework. It is so creative and fun. I look forward to hearing from you soon. Best, Hana',
+    modelJa: 'サム、メールをありがとう！わたしのしゅみはマイクラみたいなものづくりゲームです。いつも{週末|しゅうまつ}にしゅくだいがおわってからやっています。とてもそうぞうてきでたのしいよ。またおへんじをたのしみにしているね。ハナより'
+  },
+  {
+    id: 'w05',
+    type: 'email',
+    icon: '🏫',
+    label: 'Eメールへんじ',
+    title: 'Reply About a School Event',
+    promptEn: 'Your friend Alex asks: "What school event do you like best? Why do you like it?"',
+    promptJa: 'アレックスからのしつもん：「どの{学校|がっこう}{行事|ぎょうじ}がいちばんすき？なぜすきなの？」におへんじしよう！',
+    minWords: 28,
+    maxWords: 58,
+    keywords: ['hi', 'because', 'best'],
+    slots: [
+      {
+        label: 'あいさつ',
+        options: [
+          { en: 'Hi Alex, thanks for writing to me!', ja: 'アレックス、メールをかいてくれてありがとう！' },
+          { en: 'Hi Alex, I hope you are doing well.', ja: 'アレックス、げんきにしてるかな？' }
+        ]
+      },
+      {
+        label: 'しつもん 1 へのおへんじ（すきなぎょうじ）',
+        options: [
+          { en: 'The school event I like best is the school festival.', ja: 'いちばんすきなぎょうじは{文化祭|ぶんかさい}（お{祭|まつ}り）です。' },
+          { en: 'My favorite school event is Sports Day in autumn.', ja: 'いちばんすきなのはあきのうんどうかいです。' },
+          { en: 'I like the music concert at school the best.', ja: '{学校|がっこう}の{音楽会|おんがくかい}がいちばんすきです。' }
+        ]
+      },
+      {
+        label: 'しつもん 2 へのおへんじ（りゆう）',
+        options: [
+          { en: 'I like it because we can work together and make cool decorations.', ja: 'みんなで{協力|きょうりょく}してかっこいいかざりをつくれるからです。' },
+          { en: 'I love it because everyone cheers for each other and smiles.', ja: 'みんながおうえんしあってえがおになれるからです。' },
+          { en: 'I enjoy it because it is a great experience to perform on stage.', ja: 'ステージではっぴょうするいい{経験|けいけん}になるからです。' }
+        ]
+      },
+      {
+        label: 'むすび',
+        options: [
+          { en: 'Tell me about your school events too! Best, Hana', ja: 'きみの{学校|がっこう}のぎょうじもおしえてね！ハナより' },
+          { en: 'I will send you photos next time. Best wishes, Hana', ja: 'こんどしゃしんをおくるね。ハナより' }
+        ]
+      }
+    ],
+    modelEn: 'Hi Alex, thanks for writing to me! The school event I like best is the school festival. I like it because we can work together and make cool decorations. Tell me about your school events too! Best, Hana',
+    modelJa: 'アレックス、メールありがとう！いちばんすきな{学校|がっこう}{行事|ぎょうじ}はお{祭|まつ}りです。みんなで{協力|きょうりょく}してかっこいいかざりをつくれるからです。きみの{学校|がっこう}のぎょうじもおしえてね！ハナより'
+  },
+  {
+    id: 'w06',
+    type: 'email',
+    icon: '🐾',
+    label: 'Eメールへんじ',
+    title: 'Reply About Your Favorite Animal',
+    promptEn: 'Your friend Lily asks: "What animal do you like best? Would you like to see it at a zoo?"',
+    promptJa: 'リリーからのしつもん：「いちばんすきなどうぶつは？どうぶつえんでみてみたい？」におへんじしよう！',
+    minWords: 28,
+    maxWords: 58,
+    keywords: ['hi', 'because', 'best'],
+    slots: [
+      {
+        label: 'あいさつ',
+        options: [
+          { en: 'Hi Lily, thank you for your fun question!', ja: 'リリー、たのしいしつもんをありがとう！' },
+          { en: 'Hi Lily, how was your weekend?', ja: 'リリー、{週末|しゅうまつ}はどうだった？' }
+        ]
+      },
+      {
+        label: 'しつもん 1 へのおへんじ（すきなどうぶつ）',
+        options: [
+          { en: 'I like axolotls the best because they always look happy.', ja: 'いつもえがおにみえるので、ウーパールーパーがいちばんすきです。' },
+          { en: 'My favorite animal is the red panda because it is so cute.', ja: 'とってもかわいいので、レッサーパンダがいちばんすきです。' },
+          { en: 'I like dolphins best because they are smart and friendly.', ja: 'かしこくてやさしいので、イルカがいちばんすきです。' }
+        ]
+      },
+      {
+        label: 'しつもん 2 へのおへんじ（見たいかどうか）',
+        options: [
+          { en: 'Yes, I would love to see one at a big aquarium or zoo someday.', ja: 'はい、いつかおおきなすいぞくかんやどうぶつえんでみたいです！' },
+          { en: 'Yes! I want to take a photo and learn how to protect them.', ja: 'はい！しゃしんをとって、まもりかたもしりたいです。' }
+        ]
+      },
+      {
+        label: 'むすび',
+        options: [
+          { en: 'Which animal do you like? Write back soon! Best, Hana', ja: 'どのどうぶつがすき？またかいてね！ハナより' },
+          { en: 'I hope we can visit a zoo together! Best, Hana', ja: '{一緒|いっしょ}にどうぶつえんにいけたらいいな！ハナより' }
+        ]
+      }
+    ],
+    modelEn: 'Hi Lily, thank you for your fun question! I like axolotls the best because they always look happy. Yes, I would love to see one at a big aquarium or zoo someday. Which animal do you like? Write back soon! Best, Hana',
+    modelJa: 'リリー、たのしいしつもんをありがとう！いつもえがおに見えるのでウーパールーパーがいちばんすきです。はい、いつかおおきなすいぞくかんやどうぶつえんで見てみたいです！どのどうぶつがすき？またかいてね！ハナより'
+  }
+];
+
+// ---------- 6. STATE & PERSISTENCE ----------
+function createDefaultIsland() {
+  const grid = Array(48).fill('');
+  grid[10] = 'sakura_tree';
+  grid[11] = 'cabin';
+  grid[13] = 'sakura_tree';
+  grid[19] = 'path';
+  grid[20] = 'path';
+  grid[27] = 'tulip';
+  grid[28] = 'path';
+  grid[29] = 'tulip';
+  return grid;
+}
+
+function createDefaultState() {
+  return {
+    gems: 30,
+    xp: 0,
+    streak: 0,
+    lastStudyDate: '',
+    stamps: [],
+    settings: {
+      furigana: true,
+      sfx: true,
+      slowSpeech: false
+    },
+    vocabStats: {}, // id: { correct: n, wrong: n, inRevenge: bool, revengeStreak: n }
+    readingCompleted: {}, // id: { best: n, total: 3, done: bool }
+    writingWorks: [], // { id, date, topicId, title, text, wordCount }
+    unlockedItems: ['cabin', 'sakura_tree', 'tulip', 'path'],
+    islandGrid: createDefaultIsland(),
+    customVocab: [] // parent-added vocab items
+  };
+}
+
+let memoryFallback = null;
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const def = createDefaultState();
+    return {
+      ...def,
+      ...parsed,
+      settings: { ...def.settings, ...(parsed.settings || {}) },
+      vocabStats: parsed.vocabStats || {},
+      readingCompleted: parsed.readingCompleted || {},
+      writingWorks: Array.isArray(parsed.writingWorks) ? parsed.writingWorks : [],
+      unlockedItems: Array.isArray(parsed.unlockedItems) && parsed.unlockedItems.length ? parsed.unlockedItems : def.unlockedItems,
+      islandGrid: Array.isArray(parsed.islandGrid) && parsed.islandGrid.length === 48 ? parsed.islandGrid : def.islandGrid,
+      customVocab: Array.isArray(parsed.customVocab) ? parsed.customVocab : [],
+      stamps: Array.isArray(parsed.stamps) ? parsed.stamps : []
+    };
+  } catch (e) {
+    return memoryFallback || createDefaultState();
+  }
+}
+
+let state = loadState();
+
+function saveState() {
+  memoryFallback = state;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // Fallback silently in restricted contexts
+  }
+}
+
+function getAllVocab() {
+  return VOCAB_DATA.concat(state.customVocab || []);
+}
+
+function getLevelInfo() {
+  const level = Math.floor(state.xp / 100) + 1;
+  const currentXp = state.xp % 100;
+  return { level, currentXp, need: 100 };
+}
+
+function awardReward(gemsAdd, xpAdd, markStamp = true) {
+  const beforeLv = getLevelInfo().level;
+  state.gems += gemsAdd;
+  state.xp += xpAdd;
+  if (markStamp) {
+    const today = getTodayStr();
+    if (!state.stamps.includes(today)) {
+      state.stamps.push(today);
+    }
+    if (state.lastStudyDate !== today) {
+      const yesterday = getDaysAgoStr(1);
+      state.streak = state.lastStudyDate === yesterday ? state.streak + 1 : 1;
+      state.lastStudyDate = today;
+    }
+  }
+  const afterLv = getLevelInfo().level;
+  saveState();
+  updateHud();
+  if (afterLv > beforeLv) {
+    playSfx('levelup');
+    launchConfetti(28);
+    showToast(`🎉 レベルアップ！ Lv.${afterLv} になったよ！`);
+  }
+}
+
+function getRevengeIds() {
+  const allIds = new Set(getAllVocab().map(v => v.id));
+  return Object.keys(state.vocabStats).filter(id => allIds.has(id) && state.vocabStats[id].inRevenge);
+}
+
+// ---------- 7. AUDIO ENGINE (WEB AUDIO SFX + WEB SPEECH EN-US) ----------
+let audioCtx = null;
+function ensureAudioCtx() {
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  } catch (e) {
+    return null;
+  }
+}
+
+function playTone(freq, start, dur, type = 'square', gainVal = 0.08, endFreq = null) {
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    if (endFreq !== null) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), start + dur);
+    }
+    gain.gain.setValueAtTime(gainVal, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + dur + 0.02);
+  } catch (e) {}
+}
+
+function playSfx(kind) {
+  if (!state.settings.sfx) return;
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  if (kind === 'click') {
+    playTone(520, t, 0.06, 'triangle', 0.06, 680);
+  } else if (kind === 'correct') {
+    playTone(523.25, t, 0.11, 'triangle', 0.12);
+    playTone(659.25, t + 0.09, 0.12, 'triangle', 0.12);
+    playTone(783.99, t + 0.18, 0.22, 'triangle', 0.14);
+  } else if (kind === 'wrong') {
+    playTone(260, t, 0.14, 'sawtooth', 0.06, 200);
+    playTone(210, t + 0.13, 0.18, 'sawtooth', 0.06, 165);
+  } else if (kind === 'place') {
+    playTone(300, t, 0.07, 'square', 0.07, 460);
+  } else if (kind === 'buy') {
+    playTone(660, t, 0.08, 'triangle', 0.12);
+    playTone(880, t + 0.07, 0.08, 'triangle', 0.12);
+    playTone(1174.66, t + 0.14, 0.2, 'triangle', 0.12);
+  } else if (kind === 'levelup' || kind === 'fanfare') {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+      playTone(f, t + idx * 0.1, 0.24, 'triangle', 0.13);
+    });
+  }
+}
+
+let readingPlaybackToken = 0;
+function stopSpeech() {
+  readingPlaybackToken++;
+  try {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  } catch (e) {}
+  document.querySelectorAll('.sent-span.reading-now').forEach(el => el.classList.remove('reading-now'));
+}
+
+function getEnglishVoice() {
+  try {
+    const voices = window.speechSynthesis.getVoices() || [];
+    return (
+      voices.find(v => v.lang === 'en-US' && /samantha|ava|allison|google us/i.test(v.name)) ||
+      voices.find(v => v.lang === 'en-US') ||
+      voices.find(v => /^en[-_]/i.test(v.lang)) ||
+      null
+    );
+  } catch (e) {
+    return null;
+  }
+}
+
+function speakEn(text, opts = {}) {
+  try {
+    if (!('speechSynthesis' in window)) {
+      if (opts.onEnd) opts.onEnd();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(String(text || ''));
+    utter.lang = 'en-US';
+    const v = getEnglishVoice();
+    if (v) utter.voice = v;
+    utter.rate = opts.rate !== undefined ? opts.rate : (state.settings.slowSpeech ? 0.72 : 1.0);
+    utter.pitch = opts.pitch || 1.0;
+    utter.onend = () => { if (opts.onEnd) opts.onEnd(); };
+    utter.onerror = () => { if (opts.onError) opts.onError(); };
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    if (opts.onError) opts.onError();
+  }
+}
+
+if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+  try { window.speechSynthesis.onvoiceschanged = () => getEnglishVoice(); } catch (e) {}
+}
+
+// ---------- 8. UI FEEDBACK HELPERS ----------
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function launchConfetti(count = 20) {
+  const layer = document.getElementById('confettiLayer');
+  if (!layer) return;
+  const colors = ['#ff7eb6', '#38bdf8', '#2ed573', '#fbbf24', '#a78bfa', '#fff'];
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = `${Math.random() * 98}%`;
+    p.style.top = `-12px`;
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = `${Math.random() * 0.35}s`;
+    p.style.animationDuration = `${1.0 + Math.random() * 0.7}s`;
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 2200);
+  }
+}
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
+}
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+}
+
+// ---------- 9. HEADER & NAVIGATION ----------
+let currentTab = 'home';
+
+function updateHud() {
+  const lv = getLevelInfo();
+  document.getElementById('hudLevel').textContent = lv.level;
+  document.getElementById('hudXpBar').style.width = `${(lv.currentXp / lv.need) * 100}%`;
+  document.getElementById('hudGems').textContent = state.gems;
+  document.getElementById('hudStreak').textContent = state.streak;
+
+  document.body.classList.toggle('no-furigana', !state.settings.furigana);
+  const fBtn = document.getElementById('btnFurigana');
+  fBtn.classList.toggle('on', state.settings.furigana);
+  fBtn.setAttribute('aria-pressed', String(state.settings.furigana));
+  fBtn.textContent = state.settings.furigana ? 'あ ふりがな: ON' : 'あ ふりがな: OFF';
+
+  const spBtn = document.getElementById('btnSpeed');
+  spBtn.classList.toggle('speed-slow', state.settings.slowSpeech);
+  spBtn.setAttribute('aria-pressed', String(state.settings.slowSpeech));
+  spBtn.textContent = state.settings.slowSpeech ? '🐢 はやさ: ゆっくり' : '🐇 はやさ: ふつう';
+
+  const sfxBtn = document.getElementById('btnSfx');
+  sfxBtn.classList.toggle('on', state.settings.sfx);
+  sfxBtn.setAttribute('aria-pressed', String(state.settings.sfx));
+  sfxBtn.textContent = state.settings.sfx ? '🔊 こうかおん' : '🔇 こうかおん OFF';
+
+  const rvCount = getRevengeIds().length;
+  const badge = document.getElementById('revengeNavBadge');
+  if (rvCount > 0) {
+    badge.style.display = 'inline-flex';
+    badge.textContent = rvCount;
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function toggleFurigana() {
+  state.settings.furigana = !state.settings.furigana;
+  saveState();
+  updateHud();
+  playSfx('click');
+}
+function toggleSpeed() {
+  state.settings.slowSpeech = !state.settings.slowSpeech;
+  saveState();
+  updateHud();
+  playSfx('click');
+  showToast(state.settings.slowSpeech ? 'ゆっくりよみあげるよ（0.72倍）' : 'ふつうのはやさにしたよ');
+}
+function toggleSfx() {
+  state.settings.sfx = !state.settings.sfx;
+  saveState();
+  updateHud();
+  if (state.settings.sfx) playSfx('click');
+}
+
+function switchTab(tab) {
+  stopSpeech();
+  currentTab = tab;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById(`view-${tab}`);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  playSfx('click');
+  renderActiveView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderActiveView() {
+  if (currentTab === 'home') renderHome();
+  else if (currentTab === 'vocab') renderVocab();
+  else if (currentTab === 'reading') renderReading();
+  else if (currentTab === 'writing') renderWriting();
+}
+
+// ---------- 10. HOME & INTERACTIVE 8x6 VOXEL ISLAND ----------
+let islandTool = 'place'; // 'place' | 'erase'
+let selectedItemId = 'sakura_tree';
+let lastPoppedCell = -1;
+
+function renderHome() {
+  const el = document.getElementById('view-home');
+  const allVocab = getAllVocab();
+  const masteredCount = allVocab.filter(v => (state.vocabStats[v.id]?.correct || 0) >= 1 && !state.vocabStats[v.id]?.inRevenge).length;
+  const readingDoneCount = READING_DATA.filter(r => state.readingCompleted[r.id]?.done).length;
+  const rvCount = getRevengeIds().length;
+  const todayDone = state.stamps.includes(getTodayStr());
+
+  // Last 7 days stamp calendar
+  const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
+  const stampSlotsHtml = [6, 5, 4, 3, 2, 1, 0].map(ago => {
+    const dStr = getDaysAgoStr(ago);
+    const dObj = new Date();
+    dObj.setDate(dObj.getDate() - ago);
+    const label = ago === 0 ? '今日' : dayNames[dObj.getDay()];
+    const done = state.stamps.includes(dStr);
+    return `<div class="stamp-slot ${done ? 'done' : ''}">
+      <span class="s-ico">${done ? '⭐' : '·'}</span>
+      <span>${label}</span>
+    </div>`;
+  }).join('');
+
+  const islandCellsHtml = state.islandGrid.map((itemId, idx) => {
+    const r = Math.floor(idx / 8);
+    const c = idx % 8;
+    const isAlt = (r + c) % 2 === 1;
+    const svg = itemId && ITEM_SVGS[itemId] ? ITEM_SVGS[itemId] : '';
+    const popCls = idx === lastPoppedCell ? 'pop' : '';
+    return `<button class="island-cell ${isAlt ? 'alt' : ''} ${popCls}" onclick="onIslandCellClick(${idx})" aria-label="しまのマス ${r+1}-${c+1}">${svg}</button>`;
+  }).join('');
+
+  const paletteHtml = state.unlockedItems.map(id => {
+    const item = getItemById(id);
+    if (!item) return '';
+    const sel = islandTool === 'place' && selectedItemId === id ? 'selected' : '';
+    return `<button class="pal-item ${sel}" onclick="selectIslandItem('${id}')">
+      ${ITEM_SVGS[id]}
+      <span>${escHtml(item.name)}</span>
+    </button>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="home-layout">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card card-cream">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <h2 class="section-title" style="margin:0;">${todayDone ? '🌟 きょうのスタンプGET！' : '🎒 きょうのぼうけん'}</h2>
+            <span class="tag mastered">${rubyHtml('おぼえた単語')}: ${masteredCount}/${allVocab.length}</span>
+          </div>
+          <p class="muted" style="margin:6px 0 0;">${rubyHtml('1日1クエストでOK！{集|あつ}めたエメラルドでマイワールドをかわいくかざろう。')}</p>
+          <div class="stamp-row">${stampSlotsHtml}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <span class="tag" style="background:var(--amethyst-l);">${rubyHtml('{長文|ちょうぶん}')}: ${readingDoneCount}/${READING_DATA.length}</span>
+            <span class="tag" style="background:var(--sakura-l);">${rubyHtml('{作文|さくぶん}')}: ${state.writingWorks.length}さく</span>
+            <span class="tag" style="background:var(--gold-l);">${rubyHtml('アイテム')}: ${state.unlockedItems.length}/${VOXEL_ITEMS.length}</span>
+          </div>
+        </div>
+
+        <div class="quest-launch">
+          <button class="q-card-btn v" onclick="quickStartVocab()">
+            <div class="q-ico">📦</div>
+            <div class="q-meta">
+              <div class="q-title">${rubyHtml('きょうの{単語|たんご}クエスト（5{問|もん}）')}</div>
+              <div class="q-desc">${rubyHtml('{音声|おんせい}＋ヒントつき！3{分|ぷん}でおわるよ')}</div>
+            </div>
+            <span style="font-size:1.3rem;">▶</span>
+          </button>
+
+          ${rvCount > 0 ? `
+          <button class="q-card-btn rv" onclick="startRevengeFromHome()">
+            <div class="q-ico">🔥</div>
+            <div class="q-meta">
+              <div class="q-title">${rubyHtml('リベンジBOX（あと ' + rvCount + ' {問|もん}）')}</div>
+              <div class="q-desc">${rubyHtml('2{回|かい}{正解|せいかい}したら{卒業|そつぎょう}＆ボーナス💎！')}</div>
+            </div>
+            <span style="font-size:1.3rem;">▶</span>
+          </button>` : ''}
+
+          <button class="q-card-btn r" onclick="switchTab('reading')">
+            <div class="q-ico">📖</div>
+            <div class="q-meta">
+              <div class="q-title">${rubyHtml('{長文|ちょうぶん}アドベンチャー')}</div>
+              <div class="q-desc">${rubyHtml('{単語|たんご}タップで{意味|いみ}＋{読|よ}み{上|あ}げつき！')}</div>
+            </div>
+            <span style="font-size:1.3rem;">▶</span>
+          </button>
+
+          <button class="q-card-btn w" onclick="switchTab('writing')">
+            <div class="q-ico">✏️</div>
+            <div class="q-meta">
+              <div class="q-title">${rubyHtml('ライティング・クラフト')}</div>
+              <div class="q-desc">${rubyHtml('ブロックをくみあわせて{英作文|えいさくぶん}をつくろう')}</div>
+            </div>
+            <span style="font-size:1.3rem;">▶</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card island-panel">
+        <div class="island-toolbar">
+          <div>
+            <h2 class="section-title" style="margin:0;">🏝️ マイ・クラフトじま</h2>
+            <div class="muted" style="font-size:0.8rem;">${rubyHtml('マスをタップしてアイテムをおいたり{消|け}したりできるよ！')}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm ${islandTool === 'place' ? 'btn-emerald' : ''}" onclick="setIslandTool('place')">🧱 おく</button>
+            <button class="btn btn-sm ${islandTool === 'erase' ? 'btn-danger' : ''}" onclick="setIslandTool('erase')">🧹 けす</button>
+            <button class="btn btn-sm btn-gold" onclick="openShopModal()">🛍️ ショップ</button>
+          </div>
+        </div>
+
+        <div class="island-stage">
+          <div class="island-grid-wrap">
+            <div class="island-grid">${islandCellsHtml}</div>
+          </div>
+        </div>
+
+        <div class="palette-scroll" aria-label="もっているアイテム">${paletteHtml}</div>
+      </div>
+    </div>
+  `;
+  lastPoppedCell = -1;
+}
+
+function setIslandTool(tool) {
+  islandTool = tool;
+  playSfx('click');
+  renderHome();
+}
+function selectIslandItem(id) {
+  islandTool = 'place';
+  selectedItemId = id;
+  playSfx('click');
+  renderHome();
+}
+function onIslandCellClick(idx) {
+  if (islandTool === 'erase') {
+    if (!state.islandGrid[idx]) return;
+    state.islandGrid[idx] = '';
+    playSfx('click');
+  } else {
+    state.islandGrid[idx] = selectedItemId;
+    lastPoppedCell = idx;
+    playSfx('place');
+  }
+  saveState();
+  renderHome();
+}
+
+function openShopModal() {
+  playSfx('click');
+  renderShopModal();
+  openModal('shopModal');
+}
+
+function renderShopModal() {
+  document.getElementById('shopGems').textContent = state.gems;
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = VOXEL_ITEMS.map(item => {
+    const owned = state.unlockedItems.includes(item.id);
+    const canBuy = !owned && state.gems >= item.price;
+    return `<div class="shop-item ${owned ? 'owned' : ''}">
+      ${ITEM_SVGS[item.id]}
+      <div style="font-weight:900; font-size:0.88rem;">${escHtml(item.name)}</div>
+      <div class="muted" style="font-size:0.74rem; line-height:1.25;">${escHtml(item.desc)}</div>
+      ${owned
+        ? `<button class="btn btn-sm btn-emerald" style="width:100%;" onclick="useShopItem('${item.id}')">つかう</button>`
+        : `<button class="btn btn-sm ${canBuy ? 'btn-gold' : ''}" style="width:100%;" ${canBuy ? '' : 'disabled'} onclick="buyShopItem('${item.id}')">💎 ${item.price}</button>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function buyShopItem(id) {
+  const item = getItemById(id);
+  if (!item || state.unlockedItems.includes(id)) return;
+  if (state.gems < item.price) {
+    showToast('エメラルドがたりないよ！クエストをしよう');
+    return;
+  }
+  state.gems -= item.price;
+  state.unlockedItems.push(id);
+  selectedItemId = id;
+  islandTool = 'place';
+  saveState();
+  updateHud();
+  playSfx('buy');
+  launchConfetti(18);
+  showToast(`🎉 「${item.name}」をゲットしたよ！`);
+  renderShopModal();
+  renderHome();
+}
+
+function useShopItem(id) {
+  selectedItemId = id;
+  islandTool = 'place';
+  closeModal('shopModal');
+  playSfx('click');
+  renderHome();
+  showToast('しまのマスをタップしておいてみよう！');
+}
+
+// ---------- 11. VOCAB & IDIOM QUEST ----------
+let vocabSubTab = 'quest'; // 'quest' | 'dict' | 'playing' | 'result'
+let dictBiomeFilter = 'all';
+let dictRevengeOnly = false;
+
+let quizState = null;
+// quizState = { mode: 'meaning'|'fill'|'revenge', biomeId, items: [], index: 0, answered: false, pickedIndex: -1, hintLevel: 0, score: 0, results: [] }
+
+function quickStartVocab() {
+  switchTab('vocab');
+  startVocabQuest('all', 'meaning');
+}
+function startRevengeFromHome() {
+  switchTab('vocab');
+  startVocabQuest('all', 'revenge');
+}
+
+function startVocabQuest(biomeId, mode) {
+  const all = getAllVocab();
+  let pool = [];
+  if (mode === 'revenge') {
+    const rvIds = new Set(getRevengeIds());
+    pool = all.filter(v => rvIds.has(v.id));
+    if (pool.length === 0) {
+      showToast('リベンジBOXはカラだよ！すごい！');
+      return;
+    }
+  } else if (biomeId === 'all') {
+    pool = all;
+  } else if (biomeId === 'custom') {
+    pool = state.customVocab || [];
+  } else {
+    pool = all.filter(v => v.biome === biomeId);
+  }
+  if (pool.length === 0) {
+    showToast('このバイオームにはまだ問題がないよ');
+    return;
+  }
+  const picked = shuffle(pool).slice(0, 5);
+  const questions = picked.map(item => buildVocabQuestion(item, mode));
+  quizState = {
+    mode,
+    biomeId,
+    questions,
+    index: 0,
+    answered: false,
+    pickedIndex: -1,
+    hintLevel: 0,
+    score: 0,
+    graduatedIds: [],
+    wrongItems: []
+  };
+  vocabSubTab = 'playing';
+  playSfx('click');
+  renderVocab();
+  // Speak first word softly if meaning quiz
+  const firstQ = questions[0];
+  if (firstQ && firstQ.displayMode === 'meaning') {
+    setTimeout(() => speakEn(firstQ.item.en), 220);
+  }
+}
+
+function makeBlankSentence(exampleEn, targetEn) {
+  const escaped = targetEn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`\\b${escaped}(s|es|ed|ing)?\\b`, 'i');
+  if (re.test(exampleEn)) {
+    return escHtml(exampleEn).replace(re, '<span class="blank-slot">_____</span>');
+  }
+  // Fallback for multi-word idioms or irregular inflections
+  const firstWord = targetEn.split(' ')[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re2 = new RegExp(`\\b${firstWord}[a-z]*`, 'i');
+  if (re2.test(exampleEn)) {
+    return escHtml(exampleEn).replace(re2, '<span class="blank-slot">_____</span>');
+  }
+  return `${escHtml(exampleEn)} <span class="blank-slot">_____</span>`;
+}
+
+function buildVocabQuestion(item, mode) {
+  const displayMode = mode === 'fill' ? 'fill' : 'meaning';
+  const all = getAllVocab();
+  const sameType = all.filter(v => v.id !== item.id && v.type === item.type);
+  const fallbackPool = all.filter(v => v.id !== item.id);
+  const distractorPool = sameType.length >= 3 ? sameType : fallbackPool;
+  const distractors = shuffle(distractorPool).slice(0, 3);
+  const options = shuffle([item, ...distractors]);
+  const answerIndex = options.findIndex(o => o.id === item.id);
+  return { item, options, answerIndex, displayMode };
+}
+
+function renderVocab() {
+  const el = document.getElementById('view-vocab');
+  if (vocabSubTab === 'playing' && quizState) {
+    renderVocabPlaying(el);
+    return;
+  }
+  if (vocabSubTab === 'result' && quizState) {
+    renderVocabResult(el);
+    return;
+  }
+
+  const all = getAllVocab();
+  const rvCount = getRevengeIds().length;
+
+  const tabsHtml = `
+    <div class="sub-tabs">
+      <button class="sub-tab ${vocabSubTab === 'quest' ? 'active' : ''}" onclick="vocabSubTab='quest'; renderVocab();">🎮 クエスト</button>
+      <button class="sub-tab ${vocabSubTab === 'dict' ? 'active' : ''}" onclick="vocabSubTab='dict'; renderVocab();">📘 ${rubyHtml('{単語|たんご}ずかん')} (${all.length})</button>
+    </div>
+  `;
+
+  if (vocabSubTab === 'dict') {
+    let list = all;
+    if (dictBiomeFilter !== 'all') {
+      list = dictBiomeFilter === 'custom' ? (state.customVocab || []) : list.filter(v => v.biome === dictBiomeFilter);
+    }
+    if (dictRevengeOnly) {
+      const rvSet = new Set(getRevengeIds());
+      list = list.filter(v => rvSet.has(v.id));
+    }
+    el.innerHTML = tabsHtml + `
+      <div class="card">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; align-items:center;">
+          <button class="btn btn-sm ${dictBiomeFilter === 'all' ? 'btn-diamond' : ''}" onclick="dictBiomeFilter='all'; renderVocab();">ぜんぶ</button>
+          ${BIOMES.map(b => `<button class="btn btn-sm ${dictBiomeFilter === b.id ? 'btn-diamond' : ''}" onclick="dictBiomeFilter='${b.id}'; renderVocab();">${b.icon} ${rubyHtml(b.name)}</button>`).join('')}
+          ${(state.customVocab || []).length ? `<button class="btn btn-sm ${dictBiomeFilter === 'custom' ? 'btn-diamond' : ''}" onclick="dictBiomeFilter='custom'; renderVocab();">🏠 おうち</button>` : ''}
+          <button class="btn btn-sm ${dictRevengeOnly ? 'btn-danger' : ''}" onclick="dictRevengeOnly=!dictRevengeOnly; renderVocab();">🔥 にがてのみ (${rvCount})</button>
+        </div>
+        ${list.length === 0 ? `<p class="muted" style="text-align:center; padding:24px;">${rubyHtml('あてはまる{単語|たんご}はないよ！')}</p>` : `
+          <div class="dict-list">
+            ${list.map(v => {
+              const st = state.vocabStats[v.id];
+              const isRv = st?.inRevenge;
+              const isMastered = st && st.correct >= 1 && !isRv;
+              return `<div class="dict-item ${isRv ? 'revenge' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <div>
+                    <div style="font-family:var(--font-en); font-size:1.18rem; font-weight:900;">${escHtml(v.en)}</div>
+                    <div style="font-size:0.78rem; color:#6d28d9; font-weight:800;">${escHtml(v.kanaHint || '')}</div>
+                  </div>
+                  <div style="display:flex; gap:5px; align-items:center;">
+                    ${v.type === 'idiom' ? '<span class="tag idiom">熟語</span>' : ''}
+                    ${isRv ? '<span class="tag revenge">にがて</span>' : isMastered ? '<span class="tag mastered">OK</span>' : ''}
+                    <button class="btn btn-sm btn-diamond" style="min-height:38px; padding:4px 10px;" onclick="speakEn('${escHtml(v.en).replace(/'/g, "\\'")}')">🔊</button>
+                  </div>
+                </div>
+                <div style="font-weight:900; font-size:0.96rem;">${rubyHtml(v.shortJa)}</div>
+                <div class="muted" style="font-size:0.82rem;">${rubyHtml(v.ja)}</div>
+                <div style="margin-top:4px; background:#f8fafc; border-radius:10px; padding:6px 8px; font-size:0.84rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <span style="font-family:var(--font-en); font-weight:700;">${escHtml(v.exampleEn)}</span>
+                    <button class="btn btn-sm" style="min-height:32px; padding:2px 8px;" onclick="speakEn('${escHtml(v.exampleEn).replace(/'/g, "\\'")}')">🔊</button>
+                  </div>
+                  <div class="muted" style="font-size:0.78rem; margin-top:2px;">${rubyHtml(v.exampleJa)}</div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        `}
+      </div>
+    `;
+    return;
+  }
+
+  // Quest Launcher
+  el.innerHTML = tabsHtml + `
+    <div class="card card-emerald" style="margin-bottom:14px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 class="section-title" style="margin:0;">📦 ${rubyHtml('{単語|たんご}・{熟語|じゅくご}クエスト')}</h2>
+          <p class="muted" style="margin:4px 0 0;">${rubyHtml('1クエスト＝5{問|もん}。バイオームをえらんでエメラルドをあつめよう！')}</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-emerald" onclick="startVocabQuest('all', 'meaning')">🎲 おまかせ4<ruby>択<rt>たく</rt></ruby></button>
+          <button class="btn btn-diamond" onclick="startVocabQuest('all', 'fill')">🧩 ${rubyHtml('{例文|れいぶん}あなうめ')}</button>
+          ${rvCount > 0 ? `<button class="btn btn-danger" onclick="startVocabQuest('all', 'revenge')">🔥 リベンジ (${rvCount})</button>` : ''}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      ${BIOMES.map(b => {
+        const items = all.filter(v => v.biome === b.id);
+        const done = items.filter(v => (state.vocabStats[v.id]?.correct || 0) >= 1 && !state.vocabStats[v.id]?.inRevenge).length;
+        const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+        return `<div class="biome-card">
+          <div class="biome-head">
+            <div class="biome-ico" style="background:${b.color};">${b.icon}</div>
+            <div>
+              <div style="font-weight:900; font-size:1rem;">${rubyHtml(b.name)}</div>
+              <div class="muted" style="font-size:0.78rem;">${rubyHtml(b.desc)}</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800;">
+            <span>${rubyHtml('クリア')} ${done}/${items.length}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+            <button class="btn btn-sm btn-emerald" onclick="startVocabQuest('${b.id}', 'meaning')">4<ruby>択<rt>たく</rt></ruby></button>
+            <button class="btn btn-sm btn-diamond" onclick="startVocabQuest('${b.id}', 'fill')">あなうめ</button>
+          </div>
+        </div>`;
+      }).join('')}
+      ${(state.customVocab || []).length > 0 ? `
+        <div class="biome-card" style="background:var(--gold-l);">
+          <div class="biome-head">
+            <div class="biome-ico" style="background:#fde68a;">🏠</div>
+            <div>
+              <div style="font-weight:900; font-size:1rem;">${rubyHtml('おうちの{単語|たんご}')}</div>
+              <div class="muted" style="font-size:0.78rem;">${rubyHtml('ついかした{問題|もんだい}')} (${state.customVocab.length})</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto;">
+            <button class="btn btn-sm btn-gold" onclick="startVocabQuest('custom', 'meaning')">4<ruby>択<rt>たく</rt></ruby></button>
+            <button class="btn btn-sm btn-diamond" onclick="startVocabQuest('custom', 'fill')">あなうめ</button>
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderVocabPlaying(el) {
+  const q = quizState.questions[quizState.index];
+  const total = quizState.questions.length;
+  const pct = Math.round(((quizState.index + (quizState.answered ? 1 : 0)) / total) * 100);
+  const item = q.item;
+  const isCorrect = quizState.answered && quizState.pickedIndex === q.answerIndex;
+
+  let promptHtml = '';
+  if (q.displayMode === 'meaning') {
+    promptHtml = `
+      <span class="tag ${item.type === 'idiom' ? 'idiom' : ''}">${item.type === 'idiom' ? '熟語（セットの表現）' : '英単語'}</span>
+      <div class="quiz-word-en">${escHtml(item.en)}</div>
+      ${item.kanaHint ? `<div class="kana-hint">よみヒント：${escHtml(item.kanaHint)}</div>` : ''}
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-diamond btn-sm" onclick="speakEn('${escHtml(item.en).replace(/'/g, "\\'")}', { rate: 1.0 })">🔊 ふつうにきく</button>
+        <button class="btn btn-gold btn-sm" onclick="speakEn('${escHtml(item.en).replace(/'/g, "\\'")}', { rate: 0.68 })">🐢 ゆっくりきく</button>
+      </div>
+    `;
+  } else {
+    promptHtml = `
+      <span class="tag idiom">英検大問1スタイル（あなうめ）</span>
+      <div class="quiz-sentence-en">${makeBlankSentence(item.exampleEn, item.en)}</div>
+      <div style="font-size:0.9rem; font-weight:800; color:var(--ink-soft); margin:6px 0 10px;">${rubyHtml(item.exampleJa)}</div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-diamond btn-sm" onclick="speakEn('${escHtml(item.exampleEn).replace(/'/g, "\\'")}')">🔊 ${rubyHtml('{例文|れいぶん}')}をきく</button>
+      </div>
+    `;
+  }
+
+  let hintHtml = '';
+  if (!quizState.answered && quizState.hintLevel >= 1) {
+    hintHtml += `<div class="hint-box">💡 <strong>ヒント1：</strong> `;
+    if (q.displayMode === 'meaning') {
+      hintHtml += `${rubyHtml('{例文|れいぶん}')}: <span style="font-family:var(--font-en);">${escHtml(item.exampleEn)}</span>
+        <button class="btn btn-sm" style="min-height:30px; padding:2px 8px; margin-left:6px;" onclick="speakEn('${escHtml(item.exampleEn).replace(/'/g, "\\'")}', { rate: 0.75 })">🔊</button>`;
+    } else {
+      hintHtml += `${rubyHtml('{入|はい}ることばの{意味|いみ}')}：<strong>${rubyHtml(item.shortJa)}</strong>（${escHtml(item.kanaHint || '')}）`;
+    }
+    hintHtml += `</div>`;
+  }
+  if (!quizState.answered && quizState.hintLevel >= 2) {
+    hintHtml += `<div class="hint-box" style="background:var(--amethyst-l); border-color:var(--amethyst-d);">✨ <strong>ヒント2（おぼえかた）：</strong> ${rubyHtml(item.kidTip || item.ja)}</div>`;
+  }
+
+  const choicesHtml = q.options.map((opt, idx) => {
+    let cls = 'choice-btn';
+    if (quizState.answered) {
+      if (idx === q.answerIndex) cls += ' correct';
+      else if (idx === quizState.pickedIndex) cls += ' wrong';
+      else cls += ' dimmed';
+    }
+    const label = q.displayMode === 'meaning' ? rubyHtml(opt.shortJa) : `<span style="font-family:var(--font-en); font-size:1.08rem;">${escHtml(opt.en)}</span>`;
+    return `<button class="${cls}" ${quizState.answered ? 'disabled' : ''} onclick="answerVocab(${idx})">
+      <span class="c-num">${idx + 1}</span>
+      <span>${label}</span>
+    </button>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <button class="btn btn-sm" onclick="vocabSubTab='quest'; renderVocab();">← もどる</button>
+        <div class="progress-bar" style="flex:1;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        <span class="stat-pill">${quizState.index + 1} / ${total}</span>
+      </div>
+
+      <div class="card">
+        <div style="text-align:center; font-weight:900; margin-bottom:8px; color:var(--amethyst-d);">
+          ${quizState.mode === 'revenge' ? '🔥 リベンジクエスト！' : q.displayMode === 'fill' ? rubyHtml('🧩 あなうめに{入|はい}る{英語|えいご}はどれ？') : rubyHtml('📦 この{英語|えいご}の{意味|いみ}はどれ？')}
+        </div>
+        <div class="quiz-word-box">${promptHtml}</div>
+        ${hintHtml}
+        <div class="choices-grid">${choicesHtml}</div>
+
+        ${!quizState.answered ? `
+          <div style="display:flex; justify-content:center;">
+            <button class="btn btn-gold btn-sm" onclick="showVocabHint()" ${quizState.hintLevel >= 2 ? 'disabled' : ''}>
+              ${quizState.hintLevel === 0 ? '💡 ヒント1をみる' : quizState.hintLevel === 1 ? '✨ ヒント2をみる' : '💡 ヒントぜんぶ表示中'}
+            </button>
+          </div>
+        ` : `
+          <div class="feedback-banner ${isCorrect ? 'ok' : 'ng'}">
+            <div class="feedback-title">${isCorrect ? '🎉 せいかい！ナイス！' : '💪 おしい！リベンジBOXに入れたよ'}</div>
+            <div style="font-size:0.96rem; font-weight:800; margin-bottom:4px;">
+              <span style="font-family:var(--font-en); font-size:1.1rem;">${escHtml(item.en)}</span> ＝ ${rubyHtml(item.shortJa)}
+            </div>
+            <div style="font-size:0.88rem; margin-bottom:6px;">${rubyHtml(item.ja)}</div>
+            <div style="background:rgba(255,255,255,0.75); border-radius:12px; padding:8px 10px; font-size:0.88rem; margin-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-family:var(--font-en); font-weight:800;">${escHtml(item.exampleEn)}</span>
+                <button class="btn btn-sm btn-diamond" style="min-height:34px; padding:3px 10px;" onclick="speakEn('${escHtml(item.exampleEn).replace(/'/g, "\\'")}')">🔊</button>
+              </div>
+              <div class="muted" style="font-size:0.82rem; margin-top:3px;">${rubyHtml(item.exampleJa)}</div>
+            </div>
+            <div style="font-size:0.84rem; font-weight:700; color:#5b21b6; margin-bottom:10px;">✨ コツ：${rubyHtml(item.kidTip || '')}</div>
+            <button class="btn btn-emerald btn-block" onclick="nextVocabQuestion()">
+              ${quizState.index + 1 >= total ? '🏆 けっかをみる！' : 'つぎのもんだいへ ▶'}
+            </button>
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function showVocabHint() {
+  if (!quizState || quizState.hintLevel >= 2) return;
+  quizState.hintLevel++;
+  playSfx('click');
+  const q = quizState.questions[quizState.index];
+  if (quizState.hintLevel === 1) speakEn(q.item.exampleEn, { rate: 0.78 });
+  renderVocab();
+}
+
+function answerVocab(pickedIdx) {
+  if (!quizState || quizState.answered) return;
+  quizState.answered = true;
+  quizState.pickedIndex = pickedIdx;
+  const q = quizState.questions[quizState.index];
+  const id = q.item.id;
+  if (!state.vocabStats[id]) {
+    state.vocabStats[id] = { correct: 0, wrong: 0, inRevenge: false, revengeStreak: 0 };
+  }
+  const st = state.vocabStats[id];
+
+  if (pickedIdx === q.answerIndex) {
+    quizState.score++;
+    st.correct++;
+    playSfx('correct');
+    if (st.inRevenge) {
+      st.revengeStreak = (st.revengeStreak || 0) + 1;
+      if (st.revengeStreak >= 2) {
+        st.inRevenge = false;
+        st.revengeStreak = 0;
+        quizState.graduatedIds.push(q.item.en);
+        showToast(`🎊 「${q.item.en}」をリベンジ卒業！`);
+      }
+    }
+  } else {
+    st.wrong++;
+    st.inRevenge = true;
+    st.revengeStreak = 0;
+    quizState.wrongItems.push(q.item);
+    playSfx('wrong');
+  }
+  saveState();
+  updateHud();
+  renderVocab();
+}
+
+function nextVocabQuestion() {
+  if (!quizState) return;
+  if (quizState.index + 1 >= quizState.questions.length) {
+    const bonusGrad = quizState.graduatedIds.length * 5;
+    const gems = quizState.score * 4 + 5 + bonusGrad;
+    const xp = quizState.score * 10 + 15;
+    quizState.earnedGems = gems;
+    quizState.earnedXp = xp;
+    awardReward(gems, xp, true);
+    vocabSubTab = 'result';
+    playSfx('fanfare');
+    launchConfetti(26);
+    renderVocab();
+  } else {
+    quizState.index++;
+    quizState.answered = false;
+    quizState.pickedIndex = -1;
+    quizState.hintLevel = 0;
+    renderVocab();
+    const nextQ = quizState.questions[quizState.index];
+    if (nextQ && nextQ.displayMode === 'meaning') {
+      setTimeout(() => speakEn(nextQ.item.en), 220);
+    }
+  }
+}
+
+function renderVocabResult(el) {
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.score / total) * 100);
+  const praise = pct === 100 ? 'パーフェクト！！すごすぎる！！' : pct >= 80 ? '大せいこう！バッチリだね！' : pct >= 60 ? 'いいちょうし！どんどんおぼえてるよ！' : 'ナイスチャレンジ！もう1回やってみよう！';
+  el.innerHTML = `
+    <div class="quiz-wrap">
+      <div class="card card-gold" style="text-align:center;">
+        <div style="font-size:3rem;">${pct === 100 ? '🏆' : pct >= 60 ? '🌟' : '💪'}</div>
+        <h2 style="margin:6px 0;">${praise}</h2>
+        <div style="font-size:1.6rem; font-weight:900; margin:8px 0;">${quizState.score} / ${total} せいかい</div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:12px 0;">
+          <span class="stat-pill gems">💎 +${quizState.earnedGems}</span>
+          <span class="stat-pill level">⭐ XP +${quizState.earnedXp}</span>
+        </div>
+        ${quizState.graduatedIds.length ? `
+          <div class="card card-emerald" style="margin:10px 0; text-align:left;">
+            <strong>🎊 リベンジBOXから<ruby>卒業<rt>そつぎょう</rt></ruby>したよ！</strong><br>
+            <span style="font-family:var(--font-en); font-weight:900;">${quizState.graduatedIds.map(escHtml).join(', ')}</span>
+          </div>` : ''}
+        ${quizState.wrongItems.length ? `
+          <div class="card" style="margin:10px 0; text-align:left;">
+            <strong>📝 もういちどチェック（リベンジBOXに入ったよ）</strong>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              ${quizState.wrongItems.map(v => `<li><strong style="font-family:var(--font-en);">${escHtml(v.en)}</strong> ＝ ${rubyHtml(v.shortJa)}</li>`).join('')}
+            </ul>
+          </div>` : ''}
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+          <button class="btn btn-emerald" onclick="startVocabQuest('${quizState.biomeId}', '${quizState.mode}')">🔄 もう1かいやる！</button>
+          <button class="btn btn-diamond" onclick="vocabSubTab='quest'; renderVocab();">📦 クエストえらぶ</button>
+          <button class="btn btn-gold" onclick="switchTab('home')">🏝️ しまにもどる</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ---------- 12. READING ADVENTURE ----------
+let activePassageId = null;
+let activeGloss = null;
+let openParaHints = {}; // paraIdx: bool
+let readingAnswers = {}; // qIdx: pickedIdx
+let showQuestionJa = {}; // qIdx: bool
+let readingRewardedForPassage = false;
+
+function renderReading() {
+  const el = document.getElementById('view-reading');
+  if (!activePassageId) {
+    el.innerHTML = `
+      <div class="card card-amethyst" style="margin-bottom:14px;">
+        <h2 class="section-title" style="margin:0;">📖 ${rubyHtml('{長文|ちょうぶん}アドベンチャー')}</h2>
+        <p class="muted" style="margin:4px 0 0;">${rubyHtml('{点線|てんせん}の{単語|たんご}をタップすると{意味|いみ}と{音|おと}が出るよ。{問題|もんだい}にこたえると、こたえがかいてある文がピカッとみどりになるよ！')}</p>
+      </div>
+      <div class="grid-2">
+        ${READING_DATA.map(p => {
+          const st = state.readingCompleted[p.id];
+          return `<div class="card" style="background:${p.color}; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="tag">${p.icon} ${escHtml(p.kind)}</span>
+              ${st?.done ? `<span class="tag mastered">クリア済 (${st.best}/${p.questions.length})</span>` : `<span class="tag">3<ruby>問<rt>もん</rt></ruby></span>`}
+            </div>
+            <div style="font-family:var(--font-en); font-size:1.18rem; font-weight:900;">${escHtml(p.title)}</div>
+            <div style="font-weight:800; font-size:0.92rem; color:var(--ink-soft);">${rubyHtml(p.titleJa)}</div>
+            <button class="btn btn-amethyst btn-sm" style="margin-top:auto;" onclick="openPassage('${p.id}')">📖 ${rubyHtml('{読|よ}みはじめる')} ▶</button>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  const p = READING_DATA.find(x => x.id === activePassageId);
+  if (!p) { activePassageId = null; renderReading(); return; }
+
+  const evidenceIds = new Set();
+  p.questions.forEach((q, qi) => {
+    if (readingAnswers[qi] !== undefined) evidenceIds.add(q.evidenceSentenceId);
+  });
+
+  const glossKeys = Object.keys(p.glossary || {}).sort((a, b) => b.length - a.length);
+  function decorateSentence(en) {
+    let html = escHtml(en);
+    const placeholders = [];
+    glossKeys.forEach(k => {
+      const re = new RegExp(`\\b(${k})\\b`, 'gi');
+      html = html.replace(re, (m) => {
+        const idx = placeholders.length;
+        placeholders.push(`<span class="gloss-word" onclick="event.stopPropagation(); showGloss('${k}')">${m}</span>`);
+        return `@@G${idx}@@`;
+      });
+    });
+    placeholders.forEach((ph, i) => {
+      html = html.replace(`@@G${i}@@`, ph);
+    });
+    return html;
+  }
+
+  const passageHtml = p.paragraphs.map((para, pi) => {
+    const sents = para.sentences.map(s => {
+      const ev = evidenceIds.has(s.id) ? 'evidence' : '';
+      return `<span class="sent-span ${ev}" data-sent-id="${s.id}" onclick="speakSentence('${s.id}', '${escHtml(s.en).replace(/'/g, "\\'")}')">${decorateSentence(s.en)}</span>`;
+    }).join(' ');
+    const isHintOpen = !!openParaHints[pi];
+    return `<div class="passage-para">
+      <div>${sents}</div>
+      <div style="margin-top:6px;">
+        <button class="btn btn-sm" style="min-height:32px; padding:3px 10px; font-size:0.76rem;" onclick="openParaHints[${pi}]=!openParaHints[${pi}]; renderReading();">
+          ${isHintOpen ? '▲ ヒントをとじる' : '💡 このだんらくのヒント'}
+        </button>
+        ${isHintOpen ? `<div class="para-hint-box">${rubyHtml(para.hint)}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  const glossBox = activeGloss && p.glossary[activeGloss] ? `
+    <div class="gloss-popover">
+      <div>
+        <div style="font-family:var(--font-en); font-size:1.1rem; font-weight:900; color:#4c1d95;">${escHtml(p.glossary[activeGloss].en)} ＝ ${rubyHtml(p.glossary[activeGloss].ja)}</div>
+        <div style="font-size:0.84rem; font-weight:700; margin-top:2px;">${rubyHtml(p.glossary[activeGloss].tip)}</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm btn-diamond" onclick="speakEn('${escHtml(p.glossary[activeGloss].en).replace(/'/g, "\\'")}')">🔊</button>
+        <button class="btn btn-sm" onclick="activeGloss=null; renderReading();">×</button>
+      </div>
+    </div>
+  ` : '';
+
+  const allAnswered = p.questions.every((_, qi) => readingAnswers[qi] !== undefined);
+  const score = p.questions.reduce((acc, q, qi) => acc + (readingAnswers[qi] === q.answerIndex ? 1 : 0), 0);
+
+  const questionsHtml = p.questions.map((q, qi) => {
+    const picked = readingAnswers[qi];
+    const done = picked !== undefined;
+    const isOk = picked === q.answerIndex;
+    return `<div class="r-q-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div style="font-family:var(--font-en); font-weight:900; font-size:1rem;">Q${qi + 1}. ${escHtml(q.q)}</div>
+        <button class="btn btn-sm" style="min-height:32px; padding:2px 8px; font-size:0.74rem; flex-shrink:0;" onclick="showQuestionJa[${qi}]=!showQuestionJa[${qi}]; renderReading();">${showQuestionJa[qi] ? 'かくす' : '日本語'}</button>
+      </div>
+      ${showQuestionJa[qi] ? `<div style="font-size:0.86rem; color:var(--amethyst-d); font-weight:800; margin-top:4px;">${rubyHtml(q.qJa)}</div>` : ''}
+      <div>
+        ${q.choices.map((ch, ci) => {
+          let cls = 'r-choice';
+          if (done) {
+            if (ci === q.answerIndex) cls += ' correct';
+            else if (ci === picked) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="answerReading(${qi}, ${ci})">${ci + 1}. ${escHtml(ch)}</button>`;
+        }).join('')}
+      </div>
+      ${done ? `<div class="feedback-banner ${isOk ? 'ok' : 'ng'}" style="margin-top:10px; padding:10px 12px;">
+        <div style="font-weight:900; font-size:0.94rem;">${isOk ? '⭕ せいかい！' : '💪 なるほどチェック！'}</div>
+        <div style="font-size:0.86rem; margin-top:3px;">${rubyHtml(q.explanationJa)}<br><span style="color:#15803d; font-weight:800;">※みどりいろの文がしょうこだよ！</span></div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-sm" onclick="stopSpeech(); activePassageId=null; renderReading();">← おはなし一覧</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-diamond" onclick="playWholePassage('${p.id}')">🔊 ぜんぶきく</button>
+        <button class="btn btn-sm" onclick="stopSpeech()">⏹ とめる</button>
+      </div>
+    </div>
+
+    <div class="reading-layout">
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <span class="tag">${p.icon} ${escHtml(p.kind)}</span>
+          <span style="font-size:0.82rem; font-weight:800; color:var(--ink-soft);">Tap a dotted word or sentence!</span>
+        </div>
+        <h2 style="font-family:var(--font-en); margin:0 0 2px;">${escHtml(p.title)}</h2>
+        <div class="muted" style="margin-bottom:10px; font-weight:800;">${rubyHtml(p.titleJa)}</div>
+        <div class="passage-box">${passageHtml}</div>
+        ${glossBox}
+      </div>
+
+      <div>
+        ${questionsHtml}
+        ${allAnswered ? `
+          <div class="card card-gold" style="text-align:center;">
+            <div style="font-size:2rem;">${score === 3 ? '🏆' : '🌟'}</div>
+            <div style="font-weight:900; font-size:1.15rem;">クリア！ ${score} / ${p.questions.length} せいかい</div>
+            <p class="muted" style="margin:4px 0 10px;">💎 +${score * 6 + 10} / XP +${score * 15 + 20} をゲット！</p>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-emerald" onclick="openPassage('${p.id}')">🔄 もう1かい</button>
+              <button class="btn btn-sm btn-diamond" onclick="stopSpeech(); activePassageId=null; renderReading();">ほかの<ruby>長文<rt>ちょうぶん</rt></ruby>へ</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function openPassage(id) {
+  stopSpeech();
+  activePassageId = id;
+  activeGloss = null;
+  openParaHints = {};
+  readingAnswers = {};
+  showQuestionJa = {};
+  readingRewardedForPassage = false;
+  playSfx('click');
+  renderReading();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showGloss(key) {
+  const p = READING_DATA.find(x => x.id === activePassageId);
+  if (!p || !p.glossary[key]) return;
+  activeGloss = key;
+  playSfx('click');
+  speakEn(p.glossary[key].en);
+  renderReading();
+}
+
+function speakSentence(sentId, text) {
+  stopSpeech();
+  const el = document.querySelector(`[data-sent-id="${sentId}"]`);
+  if (el) el.classList.add('reading-now');
+  speakEn(text, {
+    onEnd: () => { if (el) el.classList.remove('reading-now'); },
+    onError: () => { if (el) el.classList.remove('reading-now'); }
+  });
+}
+
+function playWholePassage(passageId) {
+  stopSpeech();
+  const p = READING_DATA.find(x => x.id === passageId);
+  if (!p) return;
+  const allSents = p.paragraphs.flatMap(pr => pr.sentences);
+  const myToken = readingPlaybackToken;
+  let i = 0;
+  function next() {
+    if (myToken !== readingPlaybackToken || i >= allSents.length) return;
+    const s = allSents[i++];
+    document.querySelectorAll('.sent-span.reading-now').forEach(el => el.classList.remove('reading-now'));
+    const dom = document.querySelector(`[data-sent-id="${s.id}"]`);
+    if (dom) dom.classList.add('reading-now');
+    speakEn(s.en, {
+      onEnd: () => { if (myToken === readingPlaybackToken) next(); },
+      onError: () => { if (myToken === readingPlaybackToken) next(); }
+    });
+  }
+  next();
+}
+
+function answerReading(qi, ci) {
+  const p = READING_DATA.find(x => x.id === activePassageId);
+  if (!p || readingAnswers[qi] !== undefined) return;
+  readingAnswers[qi] = ci;
+  const isOk = ci === p.questions[qi].answerIndex;
+  playSfx(isOk ? 'correct' : 'wrong');
+
+  const allDone = p.questions.every((_, idx) => readingAnswers[idx] !== undefined);
+  if (allDone && !readingRewardedForPassage) {
+    readingRewardedForPassage = true;
+    const score = p.questions.reduce((acc, q, idx) => acc + (readingAnswers[idx] === q.answerIndex ? 1 : 0), 0);
+    const prevBest = state.readingCompleted[p.id]?.best || 0;
+    state.readingCompleted[p.id] = { best: Math.max(prevBest, score), total: p.questions.length, done: true };
+    awardReward(score * 6 + 10, score * 15 + 20, true);
+    playSfx('fanfare');
+    launchConfetti(22);
+  }
+  renderReading();
+}
+
+// ---------- 13. WRITING CRAFT ----------
+let writingSubTab = 'list'; // 'list' | 'craft' | 'gallery'
+let activePromptId = null;
+let selectedSlotOpts = {}; // slotIdx: optIdx
+let writingText = '';
+let showModelAnswer = false;
+
+function countWords(text) {
+  const cleaned = String(text || '').trim();
+  if (!cleaned) return 0;
+  return cleaned.split(/\s+/).filter(Boolean).length;
+}
+
+function renderWriting() {
+  const el = document.getElementById('view-writing');
+  const tabsHtml = `
+    <div class="sub-tabs">
+      <button class="sub-tab ${writingSubTab === 'list' ? 'active' : ''}" onclick="writingSubTab='list'; renderWriting();">✏️ おだいをえらぶ</button>
+      ${activePromptId ? `<button class="sub-tab ${writingSubTab === 'craft' ? 'active' : ''}" onclick="writingSubTab='craft'; renderWriting();">🧱 クラフト中</button>` : ''}
+      <button class="sub-tab ${writingSubTab === 'gallery' ? 'active' : ''}" onclick="writingSubTab='gallery'; renderWriting();">📓 つくった作品ノート (${state.writingWorks.length})</button>
+    </div>
+  `;
+
+  if (writingSubTab === 'gallery') {
+    el.innerHTML = tabsHtml + `
+      <div class="card">
+        <h2 class="section-title">📓 ${rubyHtml('つくった{作品|さくひん}ノート')}</h2>
+        ${state.writingWorks.length === 0 ? `<p class="muted" style="text-align:center; padding:24px;">まださくひんがないよ。ブロックをくみあわせて1さくつくろう！</p>` : `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${state.writingWorks.slice().reverse().map(w => `
+              <div class="card card-cream" style="padding:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                  <strong style="font-family:var(--font-en);">${escHtml(w.title)}</strong>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <span class="tag">${escHtml(w.date)}</span>
+                    <span class="tag mastered">${w.wordCount} words</span>
+                    <button class="btn btn-sm btn-diamond" style="min-height:32px; padding:2px 8px;" onclick="speakEn('${escHtml(w.text).replace(/'/g, "\\'").replace(/\n/g, ' ')}')">🔊</button>
+                  </div>
+                </div>
+                <div style="font-family:var(--font-en); font-size:0.98rem; white-space:pre-wrap; line-height:1.55;">${escHtml(w.text)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+    `;
+    return;
+  }
+
+  if (writingSubTab === 'craft' && activePromptId) {
+    renderWritingCraft(el, tabsHtml);
+    return;
+  }
+
+  el.innerHTML = tabsHtml + `
+    <div class="card card-sakura" style="margin-bottom:14px;">
+      <h2 class="section-title" style="margin:0;">✏️ ライティング・クラフト</h2>
+      <p class="muted" style="margin:4px 0 0;">${rubyHtml('ブロックをタップするだけでも{英作文|えいさくぶん}ができるよ！{自分|じぶん}のことばにアレンジしてもOK！')}</p>
+    </div>
+    <div class="grid-3">
+      ${WRITING_DATA.map(w => `
+        <div class="biome-card" style="background:${w.type === 'opinion' ? '#fff0f6' : '#e0f5ff'};">
+          <div class="biome-head">
+            <div class="biome-ico" style="background:#fff;">${w.icon}</div>
+            <div>
+              <span class="tag">${escHtml(w.label)}</span>
+              <div style="font-family:var(--font-en); font-weight:900; font-size:0.98rem; margin-top:2px;">${escHtml(w.title)}</div>
+            </div>
+          </div>
+          <div style="font-family:var(--font-en); font-size:0.86rem; font-weight:800;">${escHtml(w.promptEn)}</div>
+          <div class="muted" style="font-size:0.8rem;">${rubyHtml(w.promptJa)}</div>
+          <button class="btn btn-sm ${w.type === 'opinion' ? 'btn-sakura' : 'btn-diamond'}" style="margin-top:auto;" onclick="openWritingPrompt('${w.id}')">🧱 クラフトする ▶</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function openWritingPrompt(id) {
+  activePromptId = id;
+  selectedSlotOpts = {};
+  writingText = '';
+  showModelAnswer = false;
+  writingSubTab = 'craft';
+  playSfx('click');
+  renderWriting();
+}
+
+function selectWritingBlock(slotIdx, optIdx) {
+  const p = WRITING_DATA.find(x => x.id === activePromptId);
+  if (!p) return;
+  selectedSlotOpts[slotIdx] = optIdx;
+  const parts = p.slots.map((s, si) => selectedSlotOpts[si] !== undefined ? s.options[selectedSlotOpts[si]].en : '').filter(Boolean);
+  writingText = parts.join(' ');
+  playSfx('place');
+  renderWriting();
+}
+
+function onWritingTextInput(val) {
+  writingText = val;
+  updateWritingChecks();
+}
+
+function getWritingChecks(p, text) {
+  const wc = countWords(text);
+  const inRange = wc >= p.minWords && wc <= p.maxWords;
+  const trimmed = String(text || '').trim();
+  const hasCap = trimmed.length > 0 && /^[A-Z]/.test(trimmed);
+  const hasEnd = p.type === 'email'
+    ? (/[.!?]$/.test(trimmed) || /(?:best(?:\s+wishes)?|sincerely|yours|love),?\s+[A-Za-z]+$/i.test(trimmed))
+    : /[.!?]$/.test(trimmed);
+  const hasCapAndEnd = hasCap && hasEnd;
+  const low = trimmed.toLowerCase();
+  const hasKw = p.type === 'opinion'
+    ? (low.includes('first') && low.includes('second')) || low.includes('think')
+    : (low.includes('hi') || low.includes('hello') || low.includes('dear')) && (low.includes('best') || low.includes('sincerely') || low.includes('yours'));
+  const slotsFilled = p.slots.every((_, si) => selectedSlotOpts[si] !== undefined) || wc >= p.minWords;
+  return { wc, inRange, hasCapAndEnd, hasKw, slotsFilled };
+}
+
+function updateWritingChecks() {
+  const p = WRITING_DATA.find(x => x.id === activePromptId);
+  if (!p) return;
+  const c = getWritingChecks(p, writingText);
+  const meter = document.getElementById('wMeterFill');
+  const label = document.getElementById('wCountLabel');
+  const box = document.getElementById('wCheckList');
+  if (meter) {
+    const pct = Math.min(100, Math.round((c.wc / p.maxWords) * 100));
+    meter.style.width = `${pct}%`;
+    meter.className = 'meter-fill ' + (c.wc > p.maxWords ? 'over' : c.wc >= p.minWords ? 'ok' : '');
+  }
+  if (label) {
+    label.textContent = `${c.wc} words （もくひょう ${p.minWords}〜${p.maxWords}）`;
+  }
+  if (box) {
+    box.innerHTML = `
+      <div class="check-item ${c.inRange ? 'pass' : ''}">${c.inRange ? '✅' : '⬜'} もくひょうの語数（${p.minWords}〜${p.maxWords}）</div>
+      <div class="check-item ${c.hasCapAndEnd ? 'pass' : ''}">${c.hasCapAndEnd ? '✅' : '⬜'} ${p.type === 'email' ? '大文字スタート＆むすびの<ruby>名前<rt>なまえ</rt></ruby>' : 'さいしょ大文字＆おわり . ! ?'}</div>
+      <div class="check-item ${c.hasKw ? 'pass' : ''}">${c.hasKw ? '✅' : '⬜'} ${p.type === 'opinion' ? '意見の合図（think/First/Second）' : 'メールのかたち（Hi / Best）'}</div>
+      <div class="check-item ${c.slotsFilled ? 'pass' : ''}">${c.slotsFilled ? '✅' : '⬜'} 4つのブロックがそろってる！</div>
+    `;
+  }
+}
+
+function renderWritingCraft(el, tabsHtml) {
+  const p = WRITING_DATA.find(x => x.id === activePromptId);
+  if (!p) { writingSubTab = 'list'; renderWriting(); return; }
+
+  const slotsHtml = p.slots.map((s, si) => `
+    <div class="slot-card">
+      <div class="slot-title"><span class="slot-num">${si + 1}</span><span>${rubyHtml(s.label)}</span></div>
+      <div class="block-options">
+        ${s.options.map((opt, oi) => `
+          <button class="w-block ${selectedSlotOpts[si] === oi ? 'selected' : ''}" onclick="selectWritingBlock(${si}, ${oi})">
+            <span class="en">${escHtml(opt.en)}</span>
+            <span class="ja">${rubyHtml(opt.ja)}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  el.innerHTML = tabsHtml + `
+    <div class="card card-sakura" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="tag">${p.icon} ${escHtml(p.label)}</span>
+        <button class="btn btn-sm btn-diamond" onclick="speakEn('${escHtml(p.promptEn).replace(/'/g, "\\'")}')">🔊 しつもんをきく</button>
+      </div>
+      <div style="font-family:var(--font-en); font-size:1.15rem; font-weight:900; margin-top:6px;">${escHtml(p.promptEn)}</div>
+      <div style="font-size:0.9rem; font-weight:800; color:var(--ink-soft); margin-top:2px;">${rubyHtml(p.promptJa)}</div>
+    </div>
+
+    <h3 class="section-title">🧱 ステップ1：ブロックをえらんでくみあわせよう</h3>
+    ${slotsHtml}
+
+    <div class="card card-cream" style="margin-top:14px;">
+      <h3 class="section-title" style="margin-bottom:6px;">✨ ステップ2：しあげる＆チェックする</h3>
+      <div class="muted" style="margin-bottom:8px;">${rubyHtml('キーボードで{文字|もじ}をなおしたり、{名前|なまえ}をかえてもOK！')}</div>
+      <textarea class="writing-textarea" id="writingEditor" placeholder="Tap blocks above or type your English here..." oninput="onWritingTextInput(this.value)">${escHtml(writingText)}</textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:0.88rem; margin-top:8px;">
+        <span>クラフトメーター</span>
+        <span id="wCountLabel">0 words</span>
+      </div>
+      <div class="meter-wrap"><div class="meter-fill" id="wMeterFill" style="width:0%;"></div></div>
+      <div class="check-list" id="wCheckList"></div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-diamond btn-sm" onclick="speakEn(writingText || 'Let us write a great sentence!')">🔊 ${rubyHtml('{自分|じぶん}の文をよみあげる')}</button>
+        <button class="btn btn-gold btn-sm" onclick="showModelAnswer=!showModelAnswer; renderWriting();">${showModelAnswer ? '▲ おてほんをとじる' : '💡 おてほんをみる'}</button>
+        <button class="btn btn-emerald" style="margin-left:auto;" onclick="saveWritingWork()">💾 クラフトかんりょう＆ほぞん</button>
+      </div>
+
+      ${showModelAnswer ? `
+        <div class="card card-diamond" style="margin-top:12px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong>🌟 おてほん（${countWords(p.modelEn)} words）</strong>
+            <button class="btn btn-sm btn-diamond" style="min-height:32px;" onclick="speakEn('${escHtml(p.modelEn).replace(/'/g, "\\'")}')">🔊 きく</button>
+          </div>
+          <div style="font-family:var(--font-en); font-weight:800; line-height:1.6;">${escHtml(p.modelEn)}</div>
+          <div class="muted" style="font-size:0.84rem; margin-top:4px;">${rubyHtml(p.modelJa)}</div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+  updateWritingChecks();
+}
+
+function saveWritingWork() {
+  const p = WRITING_DATA.find(x => x.id === activePromptId);
+  if (!p) return;
+  const text = String(writingText || '').trim();
+  const wc = countWords(text);
+  if (wc < 10) {
+    showToast('まずはブロックをえらぶか、10ごいじょうかいてみてね！');
+    return;
+  }
+  state.writingWorks.push({
+    id: 'ww_' + Date.now(),
+    date: getTodayStr(),
+    topicId: p.id,
+    title: p.title,
+    text,
+    wordCount: wc
+  });
+  awardReward(20, 35, true);
+  playSfx('fanfare');
+  launchConfetti(24);
+  showToast('🎉 ほぞんしたよ！ 💎+20 XP+35');
+  writingSubTab = 'gallery';
+  renderWriting();
+}
+
+// ---------- 14. PARENT MODE MODAL ----------
+let parentUnlocked = false;
+let gateA = 7, gateB = 4;
+
+function openParentGate() {
+  playSfx('click');
+  gateA = 6 + Math.floor(Math.random() * 4);
+  gateB = 3 + Math.floor(Math.random() * 5);
+  parentUnlocked = false;
+  renderParentModal();
+  openModal('parentModal');
+}
+
+function checkParentGate() {
+  const inp = document.getElementById('parentGateAns');
+  if (inp && Number(inp.value) === gateA * gateB) {
+    parentUnlocked = true;
+    renderParentModal();
+  } else {
+    showToast('こたえがちがうみたいです');
+  }
+}
+
+function bypassParentGate() {
+  parentUnlocked = true;
+  renderParentModal();
+}
+
+function renderParentModal() {
+  const body = document.getElementById('parentModalBody');
+  if (!parentUnlocked) {
+    body.innerHTML = `
+      <div class="modal-head">
+        <h2 style="margin:0;">🔒 おうちの人メニュー</h2>
+        <button class="btn btn-sm" onclick="closeModal('parentModal')">とじる</button>
+      </div>
+      <p class="muted">誤操作ふせぎのミニチェックです。 <strong>${gateA} × ${gateB} ＝ ？</strong></p>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input type="number" class="form-input" id="parentGateAns" style="max-width:140px;" inputmode="numeric" placeholder="こたえ">
+        <button class="btn btn-emerald btn-sm" onclick="checkParentGate()">ひらく</button>
+        <button class="btn btn-sm" onclick="bypassParentGate()">そのままひらく</button>
+      </div>
+    `;
+    return;
+  }
+
+  const allVocab = getAllVocab();
+  const rvIds = getRevengeIds();
+  const rvWords = allVocab.filter(v => rvIds.includes(v.id));
+  const mastered = allVocab.filter(v => (state.vocabStats[v.id]?.correct || 0) >= 1 && !state.vocabStats[v.id]?.inRevenge).length;
+
+  body.innerHTML = `
+    <div class="modal-head">
+      <h2 style="margin:0;">👨‍👩‍👧 おうちの人メニュー（学習のきろく）</h2>
+      <button class="btn btn-sm" onclick="closeModal('parentModal')">とじる</button>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="card card-emerald" style="padding:12px;">
+        <div class="muted" style="font-size:0.78rem;">覚えた単語・熟語</div>
+        <div style="font-size:1.35rem; font-weight:900;">${mastered} / ${allVocab.length}</div>
+      </div>
+      <div class="card card-amethyst" style="padding:12px;">
+        <div class="muted" style="font-size:0.78rem;">長文クリア</div>
+        <div style="font-size:1.35rem; font-weight:900;">${Object.values(state.readingCompleted).filter(x => x.done).length} / ${READING_DATA.length}</div>
+      </div>
+      <div class="card card-sakura" style="padding:12px;">
+        <div class="muted" style="font-size:0.78rem;">ライティング保存</div>
+        <div style="font-size:1.35rem; font-weight:900;">${state.writingWorks.length} さく</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px; padding:14px;">
+      <h3 style="margin:0 0 8px;">🔥 現在のリベンジBOX（${rvWords.length}語）</h3>
+      ${rvWords.length === 0 ? '<p class="muted" style="margin:0;">現在、苦手な単語は登録されていません。</p>' : `
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${rvWords.map(v => `<span class="tag revenge">${escHtml(v.en)}（${escHtml(stripRuby(v.shortJa))}）</span>`).join('')}
+        </div>
+      `}
+    </div>
+
+    <div class="card" style="margin-bottom:14px; padding:14px;">
+      <h3 style="margin:0 0 8px;">➕ オリジナル単語・熟語を追加</h3>
+      <div class="grid-2">
+        <div class="form-row"><label>英語（必須）</label><input id="cvEn" class="form-input" placeholder="例: curious"></div>
+        <div class="form-row"><label>短い日本語訳（必須）</label><input id="cvShortJa" class="form-input" placeholder="例: {興味|きょうみ}がある"></div>
+      </div>
+      <div class="form-row"><label>例文（英語）</label><input id="cvExEn" class="form-input" placeholder="例: I am curious about space."></div>
+      <div class="form-row"><label>例文の日本語訳</label><input id="cvExJa" class="form-input" placeholder="例: わたしはうちゅうにきょうみがあります。"></div>
+      <div class="form-row"><label>覚え方ヒント</label><input id="cvTip" class="form-input" placeholder="例: 「キュリオシティ（好奇心）」と同じ！"></div>
+      <button class="btn btn-emerald btn-sm" onclick="addCustomVocab()">追加する</button>
+    </div>
+
+    <div class="card" style="margin-bottom:14px; padding:14px;">
+      <h3 style="margin:0 0 8px;">📓 保存したライティング作品</h3>
+      ${state.writingWorks.length === 0 ? '<p class="muted" style="margin:0;">まだ保存された作品はありません。</p>' : `
+        <div style="max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+          ${state.writingWorks.slice().reverse().map(w => `
+            <div style="border:2px solid #e2e8f0; border-radius:10px; padding:8px 10px; font-size:0.84rem;">
+              <strong>${escHtml(w.date)}｜${escHtml(w.title)}（${w.wordCount}語）</strong>
+              <div style="font-family:var(--font-en); margin-top:3px;">${escHtml(w.text)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `}
+    </div>
+
+    <div class="card" style="padding:14px;">
+      <h3 style="margin:0 0 8px;">💾 バックアップ・書き出し / 読み込み</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <button class="btn btn-sm btn-diamond" onclick="exportBackup()">書き出し（JSONコピー）</button>
+        <button class="btn btn-sm btn-danger" onclick="confirmResetAll()">データを初期化</button>
+      </div>
+      <textarea id="importJsonArea" class="form-input" style="min-height:80px; font-family:monospace; font-size:0.8rem;" placeholder="バックアップのJSONをここに貼り付けて「読み込む」を押すと復元できます"></textarea>
+      <button class="btn btn-sm btn-gold" style="margin-top:6px;" onclick="importBackup()">JSONを読み込む</button>
+    </div>
+  `;
+}
+
+function addCustomVocab() {
+  const en = document.getElementById('cvEn').value.trim();
+  const shortJa = document.getElementById('cvShortJa').value.trim();
+  if (!en || !shortJa) {
+    showToast('英語と日本語訳は必須です');
+    return;
+  }
+  const exEn = document.getElementById('cvExEn').value.trim() || `I learned the word "${en}".`;
+  const exJa = document.getElementById('cvExJa').value.trim() || `「${stripRuby(shortJa)}」という言葉を覚えました。`;
+  const kidTip = document.getElementById('cvTip').value.trim() || '声に出して3回読んでみよう！';
+  state.customVocab.push({
+    id: 'cv_' + Date.now(),
+    biome: 'custom',
+    type: en.includes(' ') ? 'idiom' : 'word',
+    en,
+    kanaHint: '',
+    shortJa,
+    ja: shortJa,
+    exampleEn: exEn,
+    exampleJa: exJa,
+    kidTip
+  });
+  saveState();
+  showToast(`「${en}」を追加しました！`);
+  renderParentModal();
+  if (currentTab === 'vocab') renderVocab();
+}
+
+function exportBackup() {
+  const json = JSON.stringify(state);
+  const ta = document.getElementById('importJsonArea');
+  if (ta) ta.value = json;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(json).then(
+      () => showToast('バックアップJSONをコピーしました！'),
+      () => showToast('下のテキスト欄にJSONを表示しました')
+    );
+  } else {
+    showToast('下のテキスト欄にJSONを表示しました');
+  }
+}
+
+function importBackup() {
+  const ta = document.getElementById('importJsonArea');
+  if (!ta || !ta.value.trim()) {
+    showToast('JSONを貼り付けてください');
+    return;
+  }
+  try {
+    const parsed = JSON.parse(ta.value.trim());
+    if (typeof parsed !== 'object' || !parsed) throw new Error('invalid');
+    const def = createDefaultState();
+    state = { ...def, ...parsed, settings: { ...def.settings, ...(parsed.settings || {}) } };
+    saveState();
+    updateHud();
+    renderActiveView();
+    renderParentModal();
+    showToast('バックアップを復元しました！');
+  } catch (e) {
+    showToast('JSONの形式が正しくありません');
+  }
+}
+
+function confirmResetAll() {
+  if (confirm('学習のきろく・島・作品をすべて初期化して最初からはじめますか？')) {
+    state = createDefaultState();
+    saveState();
+    updateHud();
+    renderActiveView();
+    renderParentModal();
+    showToast('データを初期化しました');
+  }
+}
+
+// ---------- 15. INITIALIZE ----------
+function initApp() {
+  // Close modals on backdrop click
+  document.querySelectorAll('.modal-backdrop').forEach(bd => {
+    bd.addEventListener('click', (e) => {
+      if (e.target === bd) bd.classList.remove('open');
+    });
+  });
+  updateHud();
+  renderHome();
+}
+
+initApp();
+</script>
+</body>
+</html>
